@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://dra7kd4eeclfp"]
+
+[ext_resource type="Script" uid="uid://bfakrqan4f2cw" path="res://scripts/nodes/flow/startScript.gd" id="1_7v6br"]
+
+[node name="startNode" type="GraphNode"]
+offset_right = 201.0
+offset_bottom = 117.0
+tooltip_text = "Starting pointnya disini"
+resizable = true
+title = "START"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = true
+slot/0/right_type = 0
+slot/0/right_color = Color(0.622881, 0.622881, 0.622881, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+script = ExtResource("1_7v6br")
+
+[node name="labelInFlow" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HSeparator" type="HSeparator" parent="."]
+layout_mode = 2

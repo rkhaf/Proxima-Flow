@@ -1,0 +1,111 @@
+[gd_scene load_steps=3 format=3 uid="uid://brm5ati7ydvd0"]
+
+[ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="1_lphp5"]
+[ext_resource type="Script" uid="uid://cqj08vn2wg1ol" path="res://scripts/nodes/arithmeticOperator/arithmeticMinusScript.gd" id="2_lphp5"]
+
+[node name="arithmeticMinusNode" type="GraphNode"]
+offset_right = 201.0
+offset_bottom = 117.0
+tooltip_text = "mengembalikan True jika (numerik) a lebih kecil dari (numerik) b"
+theme = ExtResource("1_lphp5")
+resizable = true
+title = "ARITHMETIC_MINUS_NODE"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(0.622881, 0.622881, 0.622881, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(0.622881, 0.622881, 0.622881, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+slot/2/left_enabled = true
+slot/2/left_type = 2
+slot/2/left_color = Color(0.700033, 0.646988, 0, 1)
+slot/2/left_icon = null
+slot/2/right_enabled = true
+slot/2/right_type = 2
+slot/2/right_color = Color(0.700033, 0.646988, 0, 1)
+slot/2/right_icon = null
+slot/2/draw_stylebox = true
+slot/3/left_enabled = true
+slot/3/left_type = 2
+slot/3/left_color = Color(0.700033, 0.646988, 0, 1)
+slot/3/left_icon = null
+slot/3/right_enabled = false
+slot/3/right_type = 0
+slot/3/right_color = Color(1, 1, 1, 1)
+slot/3/right_icon = null
+slot/3/draw_stylebox = true
+script = ExtResource("2_lphp5")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="compareType" type="OptionButton" parent="HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+selected = 0
+item_count = 2
+popup/item_0/text = "INT"
+popup/item_0/id = 0
+popup/item_1/text = "FLT"
+popup/item_1/id = 1
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer3"]
+visible = false
+modulate = Color(0.622881, 0.622881, 0.622881, 1)
+layout_mode = 2
+
+[node name="labelInFlow" type="Label" parent="HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "return (a - b)"
+
+[node name="HSeparator" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="a" type="SpinBox" parent="HBoxContainer"]
+layout_mode = 2
+allow_greater = true
+allow_lesser = true
+update_on_text_changed = true
+
+[node name="aFixed" type="LineEdit" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+text = "<-"
+editable = false
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="b" type="SpinBox" parent="HBoxContainer2"]
+layout_mode = 2
+allow_greater = true
+allow_lesser = true
+update_on_text_changed = true
+
+[node name="bFixed" type="LineEdit" parent="HBoxContainer2"]
+visible = false
+layout_mode = 2
+text = "<-"
+editable = false
+
+[connection signal="dragged" from="." to="." method="_on_dragged"]
+[connection signal="item_selected" from="HBoxContainer3/compareType" to="." method="_on_compare_type_item_selected"]
+[connection signal="value_changed" from="HBoxContainer/a" to="." method="_on_a_value_changed"]
+[connection signal="value_changed" from="HBoxContainer2/b" to="." method="_on_b_value_changed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="nodeRes" load_steps=2 format=3 uid="uid://vdhyx37en6ba"]
+
+[ext_resource type="Script" uid="uid://cj5ahwm7f4pid" path="res://nodeResource/node.gd" id="1_aaobm"]
+
+[resource]
+script = ExtResource("1_aaobm")
+nama = "start"
+deskripsi = "Starting point"
+inputSlot = Array[String]([])
+outputSlot = Array[String]([])
+metadata/_custom_type_script = "uid://cj5ahwm7f4pid"

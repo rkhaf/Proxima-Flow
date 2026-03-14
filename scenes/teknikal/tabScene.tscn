@@ -1,0 +1,262 @@
+[gd_scene load_steps=9 format=3 uid="uid://dniddpy82qj2c"]
+
+[ext_resource type="Script" uid="uid://rjnm5l0q42q4" path="res://scripts/teknikal/tabScene.gd" id="1_acg36"]
+[ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="1_tj3ky"]
+[ext_resource type="PackedScene" uid="uid://w32gh7ens36n" path="res://scenes/teknikal/addVariableScene.tscn" id="3_lah71"]
+[ext_resource type="PackedScene" uid="uid://dad2rjunaba6l" path="res://scenes/teknikal/editVariableScene.tscn" id="4_vp0ul"]
+[ext_resource type="PackedScene" uid="uid://giefl5nsro5s" path="res://scenes/teknikal/optionVariableScene.tscn" id="5_1q2hl"]
+[ext_resource type="PackedScene" uid="uid://cr3n15htq414u" path="res://scenes/teknikal/variable_panel.tscn" id="6_1q2hl"]
+
+[sub_resource type="SystemFont" id="SystemFont_acg36"]
+font_names = PackedStringArray("Consolas")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1q2hl"]
+bg_color = Color(0, 0, 0, 0.219608)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="tab" type="AspectRatioContainer"]
+custom_minimum_size = Vector2(210, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 210.0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme = ExtResource("1_tj3ky")
+alignment_vertical = 0
+script = ExtResource("1_acg36")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="tabPanel" type="TabContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+current_tab = 0
+
+[node name="TAB_NODES" type="TabBar" parent="MarginContainer/HBoxContainer/tabPanel"]
+custom_minimum_size = Vector2(0, 554.47)
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="TAB_VARIABLES" type="TabBar" parent="MarginContainer/HBoxContainer/tabPanel"]
+visible = false
+custom_minimum_size = Vector2(0, 560)
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="addVar" type="Button" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+layout_mode = 2
+theme = ExtResource("1_tj3ky")
+theme_override_colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+theme_override_fonts/font = SubResource("SystemFont_acg36")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1q2hl")
+text = "TAB_ADD_NEW_VAR"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 590.07)
+layout_mode = 2
+mouse_default_cursor_shape = 6
+
+[node name="addVariableWindow" type="Window" parent="."]
+title = "TAB_ADD_VARIABLE_PANEL"
+position = Vector2i(216, 60)
+size = Vector2i(469, 175)
+visible = false
+wrap_controls = true
+max_size = Vector2i(32768, 25000)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="addVariableWindow"]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 109.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="addVariablePanel" parent="addVariableWindow" instance=ExtResource("3_lah71")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="editVariableWindow" type="Window" parent="."]
+auto_translate_mode = 1
+title = "TAB_EDIT_VARIABLE_PANEL"
+position = Vector2i(216, 60)
+size = Vector2i(304, 105)
+visible = false
+
+[node name="editVariablePanel" parent="editVariableWindow" instance=ExtResource("4_vp0ul")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="optionVariableWindow" type="Window" parent="."]
+auto_translate_mode = 1
+title = "TAB_VARIABLE_OPTIONS_PANEL"
+position = Vector2i(216, 60)
+size = Vector2i(239, 121)
+visible = false
+mouse_passthrough = true
+
+[node name="optionVariablePanel" parent="optionVariableWindow" node_paths=PackedStringArray("editVariableNode") instance=ExtResource("5_1q2hl")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+editVariableNode = NodePath("../../editVariableWindow/editVariablePanel")
+
+[node name="varDrag" type="Window" parent="."]
+transparent_bg = true
+position = Vector2i(120, 100)
+size = Vector2i(142, 40)
+visible = false
+wrap_controls = true
+unresizable = true
+borderless = true
+transparent = true
+unfocusable = true
+mouse_passthrough = true
+min_size = Vector2i(0, 40)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="varDrag"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="variablePanel" parent="varDrag/AspectRatioContainer" instance=ExtResource("6_1q2hl")]
+modulate = Color(1, 1, 1, 0.545098)
+layout_mode = 2
+
+[node name="getsetPanel" type="Window" parent="."]
+auto_translate_mode = 1
+transparent_bg = true
+position = Vector2i(520, 275)
+size = Vector2i(256, 100)
+visible = false
+wrap_controls = true
+unresizable = true
+borderless = true
+transparent = true
+
+[node name="PanelContainer" type="PanelContainer" parent="getsetPanel"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="getsetPanel/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="VBoxContainer" parent="getsetPanel/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="getButton" type="Button" parent="getsetPanel/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+action_mode = 0
+text = "TAB_VARIABLE_GET_BUTTON"
+
+[node name="setButton" type="Button" parent="getsetPanel/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "TAB_VARIABLE_SET_BUTTON"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/addVar" to="." method="_on_add_var_button_down"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/PanelContainer" to="." method="_on_panel_container_gui_input"]
+[connection signal="close_requested" from="addVariableWindow" to="." method="_on_add_variable_window_close_requested"]
+[connection signal="cancelled" from="addVariableWindow/addVariablePanel" to="." method="_on_add_variable_panel_cancelled"]
+[connection signal="confirmed" from="addVariableWindow/addVariablePanel" to="." method="_on_add_variable_panel_confirmed"]
+[connection signal="synchronized" from="addVariableWindow/addVariablePanel" to="." method="_on_add_variable_panel_synchronized"]
+[connection signal="close_requested" from="editVariableWindow" to="." method="_on_edit_variable_window_close_requested"]
+[connection signal="editCancelled" from="editVariableWindow/editVariablePanel" to="." method="_on_edit_variable_panel_edit_cancelled"]
+[connection signal="editConfirmed" from="editVariableWindow/editVariablePanel" to="." method="_on_edit_variable_panel_edit_confirmed"]
+[connection signal="close_requested" from="optionVariableWindow" to="." method="_on_option_variable_window_close_requested"]
+[connection signal="deleteVariable" from="optionVariableWindow/optionVariablePanel" to="." method="_on_option_variable_panel_delete_variable"]
+[connection signal="editVariable" from="optionVariableWindow/optionVariablePanel" to="." method="_on_option_variable_panel_edit_variable"]
+[connection signal="pressed" from="getsetPanel/PanelContainer/MarginContainer/HBoxContainer/getButton" to="." method="_on_get_button_pressed"]
+[connection signal="pressed" from="getsetPanel/PanelContainer/MarginContainer/HBoxContainer/setButton" to="." method="_on_set_button_pressed"]

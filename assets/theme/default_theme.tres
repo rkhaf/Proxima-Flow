@@ -1,0 +1,79 @@
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://3w18kk3x234k"]
+
+[sub_resource type="SystemFont" id="SystemFont_tj3ky"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ye0y1"]
+color = Color(0.262932, 0.262932, 0.262932, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_ye0y1"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ye0y1"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 0.470588)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_kf8dp"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="SystemFont" id="SystemFont_ba1rj"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="SystemFont" id="SystemFont_rcnu7"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="SystemFont" id="SystemFont_lah71"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="SystemFont" id="SystemFont_gr3pc"]
+font_names = PackedStringArray("Consolas")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcnu7"]
+bg_color = Color(0.113665, 0.113665, 0.113665, 0.686275)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_top = 30.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ba1rj"]
+bg_color = Color(0.113665, 0.113665, 0.113665, 0.686275)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_top = 30.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[resource]
+Button/colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+Button/fonts/font = SubResource("SystemFont_tj3ky")
+HSeparator/styles/separator = SubResource("StyleBoxLine_ye0y1")
+Label/colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+Label/fonts/font = SubResource("SystemFont_ye0y1")
+LineEdit/colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+LineEdit/fonts/font = SubResource("SystemFont_tj3ky")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_ye0y1")
+MenuBar/colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+MenuBar/fonts/font = SubResource("SystemFont_kf8dp")
+MenuButton/colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
+MenuButton/fonts/font = SubResource("SystemFont_ba1rj")
+RichTextLabel/colors/default_color = Color(0.622881, 0.622881, 0.622881, 1)
+RichTextLabel/fonts/normal_font = SubResource("SystemFont_rcnu7")
+TabBar/colors/font_selected_color = Color(0.622881, 0.622881, 0.622881, 1)
+TabBar/colors/font_unselected_color = Color(0.463587, 0.463587, 0.463587, 1)
+TabBar/fonts/font = SubResource("SystemFont_lah71")
+TabContainer/colors/font_selected_color = Color(0.622881, 0.622881, 0.622881, 1)
+TabContainer/colors/font_unselected_color = Color(0.494854, 0.494855, 0.494854, 1)
+TabContainer/fonts/font = SubResource("SystemFont_tj3ky")
+Window/fonts/title_font = SubResource("SystemFont_gr3pc")
+Window/styles/embedded_border = SubResource("StyleBoxFlat_rcnu7")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_ba1rj")

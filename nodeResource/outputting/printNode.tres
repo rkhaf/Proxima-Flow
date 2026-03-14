@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="nodeRes" load_steps=2 format=3 uid="uid://fpx2nvtiabxt"]
+
+[ext_resource type="Script" uid="uid://cj5ahwm7f4pid" path="res://nodeResource/node.gd" id="1_cgxgf"]
+
+[resource]
+script = ExtResource("1_cgxgf")
+nama = "print"
+deskripsi = "berfungsi menampilkan string"
+inputSlot = Array[String](["input"])
+outputSlot = Array[String](["output"])
+metadata/_custom_type_script = "uid://cj5ahwm7f4pid"

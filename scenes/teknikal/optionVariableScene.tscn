@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://giefl5nsro5s"]
+
+[ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="1_j0nah"]
+[ext_resource type="Script" path="res://scripts/teknikal/option_variable_scene.gd" id="2_j0nah"]
+
+[node name="optionVariablePanel" type="PanelContainer"]
+custom_minimum_size = Vector2(148, 35)
+theme = ExtResource("1_j0nah")
+script = ExtResource("2_j0nah")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+
+[node name="editVarButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "TAB_VARIABLE_OPTIONS_EDIT"
+
+[node name="deleteVarButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "TAB_VARIABLE_OPTIONS_DELETE"
+
+[node name="getVarButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Add Getter to Workspace"
+
+[node name="setVarButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Add Setter to Workspace"
+
+[connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/editVarButton" to="." method="_on_edit_var_button_button_down"]
+[connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/deleteVarButton" to="." method="_on_delete_var_button_button_down"]
+[connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/getVarButton" to="." method="_on_get_var_button_button_down"]
+[connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/setVarButton" to="." method="_on_set_var_button_button_down"]

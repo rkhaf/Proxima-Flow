@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dccua8h2roaki"
+
+[deps]
+
+files=["res://trnslasi/book.en.translation", "res://trnslasi/book.id.translation", "res://trnslasi/book.ig.translation"]
+
+source_file="res://trnslasi/book.csv"
+dest_files=["res://trnslasi/book.en.translation", "res://trnslasi/book.id.translation", "res://trnslasi/book.ig.translation"]
+
+[params]
+
+compress=true
+delimiter=0
