@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 RecognizedNodes="*res://scripts/teknikal/recognizedNodes.gd"
 Tools="*res://scripts/teknikal/tools.gd"
 
+[display]
+
+window/size/mode=2
+
 [dotnet]
 
 project/assembly_name="visual-python-node"

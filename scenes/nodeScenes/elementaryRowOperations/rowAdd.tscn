@@ -33,35 +33,22 @@ slot/2/left_enabled = true
 slot/2/left_type = 2
 slot/2/left_color = Color(0, 0.724858, 0.724858, 1)
 slot/2/left_icon = null
-slot/2/right_enabled = false
-slot/2/right_type = 0
-slot/2/right_color = Color(1, 1, 1, 1)
+slot/2/right_enabled = true
+slot/2/right_type = 2
+slot/2/right_color = Color(0, 0.724858, 0.724858, 1)
 slot/2/right_icon = null
 slot/2/draw_stylebox = true
-slot/3/left_enabled = false
-slot/3/left_type = 0
-slot/3/left_color = Color(1, 1, 1, 1)
-slot/3/left_icon = null
-slot/3/right_enabled = false
-slot/3/right_type = 0
-slot/3/right_color = Color(1, 1, 1, 1)
-slot/3/right_icon = null
-slot/3/draw_stylebox = true
 script = ExtResource("2_cshdh")
 
 [node name="labelInFlow" type="Label" parent="."]
 modulate = Color(0.622881, 0.622881, 0.622881, 1)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
 text = "R₁ = R₁ + 1R₂"
 
 [node name="HSeparator" type="HSeparator" parent="."]
 layout_mode = 2
-
-[node name="elementHolder" type="VBoxContainer" parent="."]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
 
 [node name="container" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -71,10 +58,12 @@ layout_mode = 2
 min_value = 1.0
 value = 1.0
 rounded = true
-allow_greater = true
 
 [node name="operator" type="Button" parent="container"]
 layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+action_mode = 0
 text = "+"
 
 [node name="C" type="SpinBox" parent="container"]
@@ -90,10 +79,8 @@ layout_mode = 2
 min_value = 1.0
 value = 2.0
 rounded = true
-allow_greater = true
 
 [connection signal="value_changed" from="container/R1" to="." method="_on_r_1_value_changed"]
-[connection signal="pressed" from="container/operator" to="." method="_on_operator_pressed"]
 [connection signal="toggled" from="container/operator" to="." method="_on_operator_toggled"]
 [connection signal="value_changed" from="container/C" to="." method="_on_c_value_changed"]
 [connection signal="value_changed" from="container/R2" to="." method="_on_r_2_value_changed"]

@@ -63,7 +63,7 @@ func _setData(varPanel:variablePanel)->void:
 func _synchronize()->void:
 	varNameLabel.text=inputtedDataName
 	match(selectedDataType):
-		RecognizedNodes.enumBasicDataType.Integer:
+		RecognizedNodes.enumBasicDataType.Integer, RecognizedNodes.enumBasicDataType.Float:
 			#value
 			dynamicPanel.show()
 			value_input_numeric.show()
@@ -76,21 +76,24 @@ func _synchronize()->void:
 			_2d_array_size.hide()
 			
 			value_input_numeric.value=inputtedValue
-			value_input_numeric.step=1
+			if selectedDataType==RecognizedNodes.enumBasicDataType.Integer:
+				value_input_numeric.step=1
+			else:value_input_numeric.step=0.1
+				
 
-		RecognizedNodes.enumBasicDataType.Float:
-			dynamicPanel.show()
-			value_input_numeric.show()
-			value_input_boolean.hide()
-			value_input_string.hide()
-			
-			motherElements.hide()
-			addElementButton.hide()
-			
-			_2d_array_size.hide()
-			
-			value_input_numeric.value=inputtedValue
-			value_input_numeric.step=0.1
+		#RecognizedNodes.enumBasicDataType.Float:
+			#dynamicPanel.show()
+			#value_input_numeric.show()
+			#value_input_boolean.hide()
+			#value_input_string.hide()
+			#
+			#motherElements.hide()
+			#addElementButton.hide()
+			#
+			#_2d_array_size.hide()
+			#
+			#value_input_numeric.value=inputtedValue
+			#value_input_numeric.step=0.1
 
 		RecognizedNodes.enumBasicDataType.String:
 			dynamicPanel.show()
