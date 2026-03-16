@@ -12,7 +12,7 @@ class_name variableGetNode
 #var selectedVar:variablePanel
 var deletedVariable:bool=false
 var selectedVariable:variablePanel=null
-var getOutputArr:Array=[null,null,null]
+@export var getOutputArr:Array=[null,null,null]
 
 func _ret()->Variant:
 	return getOutputArr[2]
@@ -74,6 +74,9 @@ func _setVariableTarget(varPanel:variablePanel)->void:
 		RecognizedNodes.enumBasicDataType.Array:
 			self.set_slot_color_right(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Array))
 			self.set_slot_type_right(2,RecognizedNodes.enumBasicDataType.Array)
+		RecognizedNodes.enumBasicDataType.DataGrid:
+			self.set_slot_color_right(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.DataGrid))
+			self.set_slot_type_right(2,RecognizedNodes.enumBasicDataType.DataGrid)
 	pass
 
 #func _physics_process(_delta: float) -> void:

@@ -52,10 +52,12 @@ func _synchronize()->void:
 	#print(RecognizedNodes.enumBasicDataTypeShort.keys()[variableType-1]," -=- ",variableType)
 	#dataTypeLabel.text=str(variableType)
 	match [variableType,arrayType]:
-		[RecognizedNodes.enumBasicDataType.Array,RecognizedNodes.enumBasicDataType.Array]:
-			dataTypeLabel.text=RecognizedNodes.enumBasicDataTypeShort.keys()[variableType]+"::"+RecognizedNodes.enumBasicDataTypeShort.keys()[arrayType2]
+		[RecognizedNodes.enumBasicDataType.DataGrid,_]:
+			print("VARIABLEPANEL: "+str(arrayType))
+			dataTypeLabel.text=RecognizedNodes.enumBasicDataTypeShort.keys()[variableType]+"::"+RecognizedNodes.enumBasicDataTypeShort.keys()[arrayType]
 			#dataTypeLabel.text="jomok"
 		[RecognizedNodes.enumBasicDataType.Array,_]:
+			print("VARIABLEPANEL: "+str(arrayType))
 			dataTypeLabel.text=RecognizedNodes.enumBasicDataTypeShort.keys()[variableType]+":"+RecognizedNodes.enumBasicDataTypeShort.keys()[arrayType]
 		[_,_]:
 			dataTypeLabel.text=RecognizedNodes.enumBasicDataTypeShort.keys()[variableType]
@@ -73,11 +75,16 @@ func _generateNew(varName: String, varDataType: RecognizedNodes.enumBasicDataTyp
 	_initialize()
 	#print("test: ",varName," - ", varDataType," - ", varValue)
 	variableName=varName
-	if varDataType==RecognizedNodes.enumBasicDataType.Array:
+	if varDataType in [RecognizedNodes.enumBasicDataType.Array,RecognizedNodes.enumBasicDataType.DataGrid]:
 		arrayType=arrType
-		if arrayType==RecognizedNodes.enumBasicDataType.Array:
-			arrayType2=arrType2
-		else:arrayType2=RecognizedNodes.enumBasicDataType.None
+		#arrayType2=RecognizedNodes.enumBasicDataType.None
+	#elif varDataType==RecognizedNodes.enumBasicDataType.DataGrid:
+		#arrayType=arrType
+	
+		#if arrayType==RecognizedNodes.enumBasicDataType.Array:
+			#arrayType2=arrType2
+		#else:arrayType2=RecognizedNodes.enumBasicDataType.None
+		
 	else:arrayType=RecognizedNodes.enumBasicDataType.None
 	variableType=varDataType
 	variableValue=varValue

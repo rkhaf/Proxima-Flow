@@ -131,6 +131,9 @@ func _on_option_variable_panel_edit_variable() -> void:
 	edit_variable_window.show()
 	edit_variable_panel._setData(option_variable_panel.targetedVariable)
 	_updateVariables()
+	edit_variable_window.size.y=edit_variable_window.get_contents_minimum_size().y
+	#edit_variable_window.reset_size()
+	#print("tabSceneTest1: "+str(edit_variable_window.get_contents_minimum_size()))
 	pass # Replace with function body.
 
 

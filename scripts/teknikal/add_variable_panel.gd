@@ -7,7 +7,7 @@ signal confirmed(varName:String,varDataType:RecognizedNodes.enumBasicDataType,ar
 
 var selectedDataType:RecognizedNodes.enumBasicDataType
 var selectedArrayDataType:RecognizedNodes.enumBasicDataType
-var selectedArrayDataType2:RecognizedNodes.enumBasicDataType
+#var selectedArrayDataType2:RecognizedNodes.enumBasicDataType
 var inputtedDataName:String
 var arrayValues:Array
 
@@ -48,11 +48,14 @@ var workspace:Workspace
 
 func _ready() -> void:
 	for data in RecognizedNodes.enumBasicDataType:
-		if data!="None":
+		#print(RecognizedNodes.enumBasicDataType.keys()[0])
+		#print(data)
+		if data!=RecognizedNodes.enumBasicDataType.keys()[0]:
 			option_button.add_item(data)
-			array_option.add_item(data)
-			if data!="Array":
-				array_option_2.add_item(data)
+			if data!=RecognizedNodes.enumBasicDataType.keys()[5] and data!=RecognizedNodes.enumBasicDataType.keys()[6]:
+				array_option.add_item(data)
+				#array_option_2.add_item(data)
+				pass
 	_synchronize()
 
 func _on_line_edit_text_changed(_new_text: String) -> void:
@@ -63,10 +66,10 @@ func _on_option_button_item_selected(_index: int) -> void:
 
 func _synchronize(resetValue:bool=true)->void:
 	synchronized.emit()
-	print("synced")
+	#print("synced")
 	selectedDataType=option_button.selected+1
 	selectedArrayDataType=array_option.selected+1
-	selectedArrayDataType2=array_option_2.selected+1
+	#selectedArrayDataType2=array_option_2.selected+1
 	inputtedDataName=varNameLabel.text
 	match(selectedDataType):
 		RecognizedNodes.enumBasicDataType.Integer:
@@ -133,50 +136,56 @@ func _synchronize(resetValue:bool=true)->void:
 			dynamic_panel.hide()
 			array_option.show()
 			array_type_label.show()
-			if !selectedArrayDataType==RecognizedNodes.enumBasicDataType.Array:add_element_button.show()
-			else:add_element_button.hide()
+			#if !selectedArrayDataType==RecognizedNodes.enumBasicDataType.Array:add_element_button.show()
+			#else:add_element_button.hide()
 			motherElements.show()
-			print(str(add_element_button.visible))
+			_2d_array_size.hide()
+			add_element_button.show()
+			array_type_label_2.hide()
+			array_option_2.hide()
 			if resetValue:
 				for child in motherElements.get_children():
 					if child!=null:child.queue_free()
-	if resetValue:
-		match [selectedDataType, selectedArrayDataType]:
-			[RecognizedNodes.enumBasicDataType.Array, RecognizedNodes.enumBasicDataType.Array]:
-				array_type_label_2.show()
-				array_option_2.show()
-				add_element_button.hide()
-				_2d_array_size.show()
+					
+		RecognizedNodes.enumBasicDataType.DataGrid:
+			array_option.show()
+			array_type_label.show()
+			add_element_button.hide()
+			_2d_array_size.show()
+			dynamic_panel.hide() 
+			motherElements.show()
+			if resetValue:
+				for child in motherElements.get_children():
+					if child!=null:child.queue_free()
 				for x in range(x_size.value):
 					var newHbox=HBoxContainer.new() as HBoxContainer
 					motherElements.add_child(newHbox)
 					for y in range(y_size.value):
-						match selectedArrayDataType2:
+						match selectedArrayDataType:
 							RecognizedNodes.enumBasicDataType.Integer:
-								var newSpinbox=RecognizedNodes._generateNewSpinbox(true) as SpinBox
+								var newSpinbox=Tools._generateNewSpinbox(true) as SpinBox
 								newHbox.add_child(newSpinbox)
 
 							RecognizedNodes.enumBasicDataType.Float:
-								var newSpinbox=RecognizedNodes._generateNewSpinbox() as SpinBox
+								var newSpinbox=Tools._generateNewSpinbox() as SpinBox
 								newHbox.add_child(newSpinbox)
 
 							RecognizedNodes.enumBasicDataType.String:
-								var newTextEdit=RecognizedNodes._generateNewTextEdit("-") as TextEdit
+								var newTextEdit=Tools._generateNewTextEdit("-") as TextEdit
 								newHbox.add_child(newTextEdit)
 
 							RecognizedNodes.enumBasicDataType.Boolean:
-								var newChecker=RecognizedNodes._generatedNewCheckButton() as CheckButton
+								var newChecker=Tools._generatedNewCheckButton() as CheckButton
 								newHbox.add_child(newChecker)
-
-			[RecognizedNodes.enumBasicDataType.Array,_]:
-				_2d_array_size.hide()
-				add_element_button.show()
-				array_type_label_2.hide()
-				array_option_2.hide()
-
+	await get_tree().process_frame
+	await get_tree().process_frame
+	self.queue_sort()
+	if(self.get_parent() is Window):self.get_parent().reset_size()
+	
 func _getArrayValue()->Array:
 	var tempArr:Array
-	if selectedDataType==RecognizedNodes.enumBasicDataType.Array and not selectedArrayDataType==RecognizedNodes.enumBasicDataType.Array:
+	#print("ADD_VARIABLE_PANEL_TEST1: "+str(RecognizedNodes.enumBasicDataTypeShort.keys()[selectedDataType]))
+	if selectedDataType==RecognizedNodes.enumBasicDataType.Array:
 		for child in motherElements.get_children():
 			if child.get_child(0).get_child(1) is SpinBox:
 				if child.get_child(0).get_child(1).step==1:tempArr.append(int(child.get_child(0).get_child(1).value))
@@ -185,8 +194,9 @@ func _getArrayValue()->Array:
 				tempArr.append(child.get_child(0).get_child(1).button_pressed)
 			elif child.get_child(0).get_child(1) is TextEdit:
 				tempArr.append(child.get_child(0).get_child(1).text)
+		#print("ADD_VARIABLE_PANEL_TEST2: "+str(tempArr))
 		return tempArr
-	else:
+	elif selectedDataType==RecognizedNodes.enumBasicDataType.DataGrid:
 		var curColumn:int=0
 		var curRows:int=0
 		var tempArrStorage:Array
@@ -194,7 +204,7 @@ func _getArrayValue()->Array:
 			curColumn=kolom.get_index()
 			if kolom is HBoxContainer:
 				for baris in kolom.get_children():
-					match selectedArrayDataType2:
+					match selectedArrayDataType:
 						RecognizedNodes.enumBasicDataType.Integer:
 							tempArrStorage.append(int(baris.value))
 						RecognizedNodes.enumBasicDataType.Float:
@@ -205,6 +215,7 @@ func _getArrayValue()->Array:
 							tempArrStorage.append(baris.button_pressed)
 				tempArr.append(tempArrStorage.duplicate())
 				tempArrStorage.clear()
+		#print("ADD_VARIABLE_PANEL_TEST3: "+str(tempArr))
 		return tempArr
 	return []
 
@@ -224,10 +235,11 @@ func _on_confirm_button_button_down() -> void:
 				RecognizedNodes.enumBasicDataType.Float:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None, value_input_numeric.value)
 				RecognizedNodes.enumBasicDataType.String:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None, value_input_string.text)
 				RecognizedNodes.enumBasicDataType.Boolean:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None, value_input_boolean.button_pressed)
-				RecognizedNodes.enumBasicDataType.Array:
-					if selectedArrayDataType==RecognizedNodes.enumBasicDataType.Array:
-						confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,selectedArrayDataType2,_getArrayValue())
-					else:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None,_getArrayValue())
+				RecognizedNodes.enumBasicDataType.Array:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None,_getArrayValue())
+				RecognizedNodes.enumBasicDataType.DataGrid:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None,_getArrayValue())
+					#if selectedArrayDataType==RecognizedNodes.enumBasicDataType.Array:
+						#confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,selectedArrayDataType2,_getArrayValue())
+					#else:confirmed.emit(inputtedDataName,selectedDataType,selectedArrayDataType,RecognizedNodes.enumBasicDataType.None,_getArrayValue())
 			_clearStats()
 		else:workspace.printing_module_scene._addLogSystem("Nama variabel tidak valid")
 	else:workspace.printing_module_scene._addLogSystem("Nama variabel tidak boleh kosong")
@@ -252,22 +264,22 @@ func _on_add_element_button_pressed() -> void:
 	motherElements.add_child(newElement)
 	match selectedArrayDataType:
 		RecognizedNodes.enumBasicDataType.Integer:
-			var newSpinbox=RecognizedNodes._generateNewSpinbox(true,true) as SpinBox
+			var newSpinbox=Tools._generateNewSpinbox(true,true) as SpinBox
 			newElement.get_child(0).add_child(newSpinbox)
 			elementDeleteButton.pressed.connect(Callable(newElement,"queue_free"))
 			
 		RecognizedNodes.enumBasicDataType.Float:
-			var newSpinbox=RecognizedNodes._generateNewSpinbox() as SpinBox
+			var newSpinbox=Tools._generateNewSpinbox() as SpinBox
 			newElement.get_child(0).add_child(newSpinbox)
 			elementDeleteButton.pressed.connect(Callable(newElement,"queue_free"))
 			
 		RecognizedNodes.enumBasicDataType.String:
-			var newTextEdit=RecognizedNodes._generateNewTextEdit() as TextEdit
+			var newTextEdit=Tools._generateNewTextEdit() as TextEdit
 			newElement.get_child(0).add_child(newTextEdit)
 			elementDeleteButton.pressed.connect(Callable(newElement,"queue_free"))
 			
 		RecognizedNodes.enumBasicDataType.Boolean:
-			var newCheckButton=RecognizedNodes._generatedNewCheckButton() as CheckButton
+			var newCheckButton=Tools._generatedNewCheckButton() as CheckButton
 			newElement.get_child(0).add_child(newCheckButton)
 			elementDeleteButton.pressed.connect(Callable(newElement,"queue_free"))
 

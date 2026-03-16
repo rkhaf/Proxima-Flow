@@ -109,7 +109,7 @@ visible = false
 modulate = Color(1, 1, 0, 1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "*non-exsistent variable"
+text = "*non-existent variable"
 
 [connection signal="item_selected" from="VBoxContainer/selectVariableOption" to="." method="_on_select_variable_option_item_selected"]
 [connection signal="mouse_entered" from="VBoxContainer/selectVariableOption" to="." method="_on_select_variable_option_mouse_entered"]

@@ -17,11 +17,12 @@ var dictColorSlot={
 	enumBasicDataType.Float:Color8(76,191,0),
 	enumBasicDataType.String:Color8(185,185,255),
 	enumBasicDataType.Boolean:Color8(255,102,134),
-	enumBasicDataType.Array:Color8(66, 184, 131)
+	enumBasicDataType.Array:Color8(66, 184, 131),
+	enumBasicDataType.DataGrid:Color8(255, 184, 131)
 }
 
-enum enumBasicDataType{None,Integer,Float,String,Boolean,Array}
-enum enumBasicDataTypeShort{None,Int,Flt,Str,Bool,Arr}
+enum enumBasicDataType{None,Integer,Float,String,Boolean,Array,DataGrid}
+enum enumBasicDataTypeShort{None,Int,Flt,Str,Bool,Arr,Grid}
 
 var nodeDict:Dictionary={
 	"start":"res://scenes/nodeScenes/startNode.tscn",
@@ -60,50 +61,67 @@ var availableNodes={
 		"BRANCH_NODE":"res://scenes/nodeScenes/flow/branchNode.tscn"
 	},
 	"OUTPUT_NODES":{
-		"PRINT_NODE":"res://scenes/nodeScenes/output/printNode.tscn"
+		"PRINT_NODE":"res://scenes/nodeScenes/output/printNode.tscn",
+		"DATA_GRID_PREVIEW_NODE":"res://scenes/nodeScenes/output/dataGridPreviewNode.tscn"
 	}
 }
 
-func _generateNewSpinbox(integerType:bool=false,allowGreaterLesser:bool=true,value:float=0)->SpinBox:
-	var newSpinbox:=SpinBox.new() as SpinBox
-	if integerType:
-		newSpinbox.step=1
-		newSpinbox.value=int(value)
-	else:
-		newSpinbox.step=0.1
-		newSpinbox.value=value
-	
-	newSpinbox.value=value
-	newSpinbox.allow_greater=allowGreaterLesser
-	newSpinbox.allow_lesser=allowGreaterLesser
-	
-	newSpinbox.set_h_size_flags(Control.SIZE_EXPAND_FILL)
-	return newSpinbox
-
-func _SpinboxSet(newSpinbox:SpinBox,integerType:bool=false,allowGreaterLesser:bool=true,value:float=0)->void:
-	if integerType:
-		newSpinbox.step=1
-		newSpinbox.value=int(value)
-	else:
-		newSpinbox.step=0.1
-		newSpinbox.value=value
-	
-	newSpinbox.value=value
-	newSpinbox.allow_greater=allowGreaterLesser
-	newSpinbox.allow_lesser=allowGreaterLesser
-	
-	newSpinbox.set_h_size_flags(Control.SIZE_EXPAND_FILL)
-
-func _generateNewTextEdit(placeHolder:String=". . .")->TextEdit:
-	var newTextEdit=TextEdit.new() as TextEdit
-	newTextEdit.set_placeholder(placeHolder)
-	newTextEdit.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	newTextEdit.scroll_fit_content_height=true
-	#newTextEdit.custom_minimum_size=Vector2(64,32)
-	return newTextEdit
-
-func _generatedNewCheckButton(showText:bool=false)->CheckButton:
-	var newCheckButton=CheckButton.new() as CheckButton
-	newCheckButton.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	if showText:newCheckButton.text="true/false:"
-	return newCheckButton
+#func _generateNewSpinbox(integerType:bool=false,allowGreaterLesser:bool=true,value:float=0)->SpinBox:
+	#var newSpinbox:=SpinBox.new() as SpinBox
+	#if integerType:
+		#newSpinbox.step=1
+		#newSpinbox.value=int(value)
+	#else:
+		#newSpinbox.step=0.1
+		#newSpinbox.value=value
+	#
+	#newSpinbox.value=value
+	#newSpinbox.allow_greater=allowGreaterLesser
+	#newSpinbox.allow_lesser=allowGreaterLesser
+	#
+	#newSpinbox.set_h_size_flags(Control.SIZE_EXPAND_FILL)
+	#return newSpinbox
+#
+#func _SpinboxSet(newSpinbox:SpinBox,integerType:bool=false,allowGreaterLesser:bool=true,value:float=0)->void:
+	#if integerType:
+		#newSpinbox.step=1
+		#newSpinbox.value=int(value)
+	#else:
+		#newSpinbox.step=0.1
+		#newSpinbox.value=value
+	#
+	#newSpinbox.value=value
+	#newSpinbox.allow_greater=allowGreaterLesser
+	#newSpinbox.allow_lesser=allowGreaterLesser
+	#
+	#newSpinbox.set_h_size_flags(Control.SIZE_EXPAND_FILL)
+#
+#func _generateNewTextEdit(placeHolder:String=". . .")->TextEdit:
+	#var newTextEdit=TextEdit.new() as TextEdit
+	#newTextEdit.set_placeholder(placeHolder)
+	#newTextEdit.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	#newTextEdit.scroll_fit_content_height=true
+	##newTextEdit.custom_minimum_size=Vector2(64,32)
+	#return newTextEdit
+#
+#func _generateNewDataGridColumn(placeHolder:String=". . .")->TextEdit:
+	#var newTextEdit=TextEdit.new() as TextEdit
+	#newTextEdit.set_placeholder(placeHolder)
+	#newTextEdit.editable=false
+	#newTextEdit.emoji_menu_enabled=false
+	#newTextEdit.selecting_enabled=false
+	#newTextEdit.drag_and_drop_selection_enabled=false
+	#newTextEdit.virtual_keyboard_enabled=false
+	#newTextEdit.scroll_fit_content_height=true
+	#newTextEdit.scroll_fit_content_width=true
+	#newTextEdit.custom_minimum_size=Vector2(32,32)
+	#newTextEdit.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	#newTextEdit.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+	##newTextEdit.custom_minimum_size=Vector2(64,32)
+	#return newTextEdit
+#
+#func _generatedNewCheckButton(showText:bool=false)->CheckButton:
+	#var newCheckButton=CheckButton.new() as CheckButton
+	#newCheckButton.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	#if showText:newCheckButton.text="true/false:"
+	#return newCheckButton

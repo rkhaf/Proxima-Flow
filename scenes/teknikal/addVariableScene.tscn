@@ -307,6 +307,17 @@ layout_mode = 2
 layout_mode = 2
 icon = SubResource("ImageTexture_747sm")
 
+[node name="element" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="element"]
+layout_mode = 2
+
+[node name="elementDelete" type="Button" parent="element/HBoxContainer"]
+layout_mode = 2
+icon = SubResource("ImageTexture_747sm")
+
 [connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/confirmButton" to="." method="_on_confirm_button_button_down"]
 [connection signal="text_changed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/OptionButton" to="." method="_on_option_button_item_selected"]

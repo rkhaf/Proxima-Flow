@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dad2rjunaba6l"]
 
 [ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="1_pi3ur"]
-[ext_resource type="Script" path="res://scripts/teknikal/edit_variable_scene.gd" id="2_pi3ur"]
+[ext_resource type="Script" uid="uid://wc4a5a2dm4yg" path="res://scripts/teknikal/edit_variable_scene.gd" id="2_pi3ur"]
 
 [sub_resource type="Image" id="Image_pi3ur"]
 data = {
@@ -17,6 +17,11 @@ image = SubResource("Image_pi3ur")
 
 [node name="editVariablePanel" type="PanelContainer"]
 custom_minimum_size = Vector2(148, 35)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("1_pi3ur")
 script = ExtResource("2_pi3ur")
 
@@ -109,20 +114,22 @@ size_flags_horizontal = 3
 
 [node name="nameLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_vertical = 0
 text = "TAB_EDIT_VARIABLE_NAME"
 
 [node name="valueLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_vertical = 0
 text = "TAB_EDIT_VARIABLE_VALUE"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 10
 
 [node name="confirmButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 text = "TAB_EDIT_VARIABLE_CONFIRM"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer"]
@@ -132,6 +139,7 @@ size_flags_horizontal = 3
 [node name="LineEdit" type="LineEdit" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 placeholder_text = ". . ."
 alignment = 1
 
@@ -139,6 +147,7 @@ alignment = 1
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 
 [node name="valueInputBoolean" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/dynamicPanel"]
 layout_mode = 2
@@ -161,10 +170,13 @@ alignment = 1
 [node name="addElementButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
 visible = false
 layout_mode = 2
+size_flags_vertical = 0
 text = "+"
 
 [node name="arrayElements" type="PanelContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
+clip_contents = true
 layout_mode = 2
+size_flags_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/arrayElements"]
 layout_mode = 2
@@ -180,12 +192,38 @@ layout_mode = 2
 layout_mode = 2
 icon = SubResource("ImageTexture_k7vsa")
 
+[node name="2dArraySize" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="xSize" type="SpinBox" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/2dArraySize"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 2.0
+max_value = 10.0
+value = 2.0
+rounded = true
+
+[node name="multiplyLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/2dArraySize"]
+layout_mode = 2
+text = "x"
+horizontal_alignment = 1
+
+[node name="ySize" type="SpinBox" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/2dArraySize"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 2.0
+max_value = 10.0
+value = 2.0
+rounded = true
+
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
+size_flags_vertical = 10
 
 [node name="cancelButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 text = "TAB_EDIT_VARIABLE_CANCEL"
 
 [node name="Node" type="Node" parent="."]
@@ -206,4 +244,6 @@ icon = SubResource("ImageTexture_k7vsa")
 [connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/confirmButton" to="." method="_on_confirm_button_button_down"]
 [connection signal="text_changed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/addElementButton" to="." method="_on_add_element_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/2dArraySize/xSize" to="." method="_on_x_size_value_changed"]
+[connection signal="value_changed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/2dArraySize/ySize" to="." method="_on_y_size_value_changed"]
 [connection signal="button_down" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/cancelButton" to="." method="_on_cancel_button_button_down"]

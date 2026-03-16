@@ -52,9 +52,11 @@ func _newConnectionsDisconnected(_from_port:int,_to_port:int)->void:
 	pass
 
 func _on_mouse_entered() -> void:
-	workspace.pointerContext=self
+	if workspace!=null:
+		workspace.pointerContext=self
 	pass # Replace with function body.
 
 func _on_mouse_exited() -> void:
-	workspace.pointerContext=null
+	if workspace!=null:
+		workspace.pointerContext=null
 	pass # Replace with function body.
