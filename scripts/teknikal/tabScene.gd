@@ -5,7 +5,8 @@ class_name tabScene
 
 @onready var motherNodes: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer
 
-@onready var motherVariables: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer/VBoxContaine
+#@onready var v_box_container: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer/VBoxContainer
+@onready var motherVariables: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer/VBoxContainer
 @onready var tabPanel: TabContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel
 
 @onready var add_variable_window: Window = $addVariableWindow
