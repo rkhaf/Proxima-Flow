@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dniddpy82qj2c"]
+[gd_scene load_steps=10 format=3 uid="uid://dniddpy82qj2c"]
 
 [ext_resource type="Script" uid="uid://rjnm5l0q42q4" path="res://scripts/teknikal/tabScene.gd" id="1_acg36"]
 [ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="1_tj3ky"]
@@ -18,8 +18,11 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="tab" type="AspectRatioContainer"]
-custom_minimum_size = Vector2(210, 0)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1q2hl"]
+
+[node name="tab" type="Control"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 3
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 210.0
@@ -27,30 +30,38 @@ grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 theme = ExtResource("1_tj3ky")
-alignment_vertical = 0
 script = ExtResource("1_acg36")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="tabPanel" type="TabContainer" parent="MarginContainer/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="tabPanel" type="TabContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 current_tab = 0
 
-[node name="TAB_NODES" type="TabBar" parent="MarginContainer/HBoxContainer/tabPanel"]
+[node name="TAB_NODES" type="TabBar" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel"]
 custom_minimum_size = Vector2(0, 554.47)
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,26 +73,26 @@ theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 7
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer"]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 7
 
-[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer"]
+[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="TAB_VARIABLES" type="TabBar" parent="MarginContainer/HBoxContainer/tabPanel"]
+[node name="TAB_VARIABLES" type="TabBar" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel"]
 visible = false
 custom_minimum_size = Vector2(0, 560)
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,20 +104,20 @@ theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 7
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer"]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 7
 
-[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer"]
+[node name="HFlowContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="addVar" type="Button" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+[node name="addVar" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
 layout_mode = 2
 theme = ExtResource("1_tj3ky")
 theme_override_colors/font_color = Color(0.622881, 0.622881, 0.622881, 1)
@@ -114,18 +125,34 @@ theme_override_fonts/font = SubResource("SystemFont_acg36")
 theme_override_styles/normal = SubResource("StyleBoxFlat_1q2hl")
 text = "TAB_ADD_NEW_VAR"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(10, 590.07)
 layout_mode = 2
 mouse_default_cursor_shape = 6
+
+[node name="eksekutor" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/eksekutor"]
+layout_mode = 2
+
+[node name="run" type="Button" parent="MarginContainer/VBoxContainer/eksekutor/HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1q2hl")
+action_mode = 0
+text = "RUN"
 
 [node name="addVariableWindow" type="Window" parent="."]
 title = "TAB_ADD_VARIABLE_PANEL"
@@ -242,8 +269,10 @@ text = "TAB_VARIABLE_SET_BUTTON"
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="button_down" from="MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/addVar" to="." method="_on_add_var_button_down"]
-[connection signal="gui_input" from="MarginContainer/HBoxContainer/PanelContainer" to="." method="_on_panel_container_gui_input"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/addVar" to="." method="_on_add_var_button_down"]
+[connection signal="gui_input" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" to="." method="_on_panel_container_gui_input"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" to="." method="_on_panel_container_mouse_exited"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/eksekutor/HBoxContainer/run" to="." method="_on_run_button_down"]
 [connection signal="close_requested" from="addVariableWindow" to="." method="_on_add_variable_window_close_requested"]
 [connection signal="cancelled" from="addVariableWindow/addVariablePanel" to="." method="_on_add_variable_panel_cancelled"]
 [connection signal="confirmed" from="addVariableWindow/addVariablePanel" to="." method="_on_add_variable_panel_confirmed"]

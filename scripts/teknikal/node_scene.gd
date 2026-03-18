@@ -35,6 +35,7 @@ func _blinkSlot(leftSide:bool,node:nodeScene,slot:int,color:Color,colorAfter:Col
 func _eksekusi()->void:
 	#self.set_slot_color_right(0,Color.GREEN)
 	_blinkSlot(false,self,0,Color.GREEN)
+	#print("NodeScene, Node Skrg: "+str(self.name))
 	if(nextNode):
 		nextNode.set_slot_color_left(0,Color.GREEN)
 		nextNode._eksekusi()

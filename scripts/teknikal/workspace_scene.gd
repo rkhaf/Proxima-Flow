@@ -3,10 +3,10 @@ class_name Workspace
 
 const ADD_VARIABLE_SCENE = preload("res://scenes/teknikal/addVariableScene.tscn")
 
-@onready var addNodePanelScene: PanelContainer = $Node/AddNodePanelScene
-@onready var graph_edit: GraphEdit = $GraphEdit
-@onready var runButton: Button = $PanelContainer/HBoxContainer/run
-@onready var printing_module_scene:= $Node/printingModuleScene as PrintingModule
+@onready var addNodePanelScene: PanelContainer = $VBoxContainer/Control/Node/AddNodePanelScene
+@onready var graph_edit: GraphEdit = $VBoxContainer/Control/GraphEdit
+#@onready var runButton: Button = $PanelContainer/HBoxContainer/ru
+@onready var printing_module_scene:= $VBoxContainer/Control/Node/printingModuleScene as PrintingModule
 #@onready var add_variable_panel:= $Node/addVariablePanel as addVariablePanel
 
 
@@ -136,31 +136,50 @@ func get_input_count(node_name: String, input_port: int) -> int:
 func get_output_count(node_name: String, output_port: int) -> int:
 	return graph_edit.get_connection_list().filter(func(conn):return conn.from_node == node_name and conn.from_port == output_port).size()
 
+func _testLabelAdd()->void:
+	var tempStr:String=""
+	for con in graph_edit.get_connection_list():
+		tempStr+=str("\n"+str(con))
+	$testLabel.text=tempStr
+
 func _on_graph_edit_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
 	var connections = graph_edit.get_connection_list()
+	#print("\nworkspaceScene, 1")
 	if(!to_node==from_node):
 		#print("tahap1")
 		for conn in connections:
+			#print("workspaceScene, 5, "+str(conn.to_node)+" = "+str(to_node)+str(from_port)+" = "+str(to_port))
 			if((get_output_count(from_node,from_port)>0 and (_getGraphNode(from_node).get_input_port_type(from_port)==0 and _getGraphNode(to_node).get_input_port_type(to_port)==0))):
 			#if((get_output_count(from_node,from_port)>0 and (from_port==0 and to_port==0))):
 				#print("tahap2")
 				#print(str(_getGraphNode(to_node).get_input_port_type(to_port)))
 				#print(str(str(conn.to_node)," - ",str(conn.to_port)))
 				if (conn.from_node==from_node):# or conn.to_node==to_node):
+					#print("workspaceScene, 2")
 					#print(str(conn.from_node)," - ",str(conn.from_node)," - ",str(conn.to_node)," - ",str(conn.to_port))
 					#print(str(conn))
 					#print("fromNode: ",str(from_node)," toNode: ",str(to_node))
 					#print("tahap3",str(conn.from_node)," - ",str(from_node))
 					graph_edit.disconnect_node(conn.from_node, conn.from_port, conn.to_node, conn.to_port)
-			if((conn.to_node==to_node) and (from_port==0 and to_port==0)):_getGraphNode(conn.from_node).nextNode=null
+			#if( ((conn.to_node==to_node) and (from_port==to_port)) or ( (from_port==to_port)) ):
+			if((conn.to_node==to_node) and (from_port==to_port)):
+				print("yes")
+				#print("workspaceScene, 4, "+str(conn.to_node)+" = "+str(to_node)+" = "+str(from_port)+" = "+str(to_port))
+				#print("workspaceScene, 4 "+str(_getGraphNode(conn.from_node)))
+				_getGraphNode(conn.from_node).nextNode=null
 			if conn.to_node == to_node and conn.to_port == to_port: #auto diskonek klo inputnya ganda
 				#print("tahap4")
+				#print("workspaceScene, 3 "+str(_getGraphNode(conn.from_node)))
+				#print(str(_getPortsByNodeConnection(to_node,)))
+				_getGraphNode(from_node).nextNode=null
 				graph_edit.disconnect_node(conn.from_node, conn.from_port, conn.to_node, conn.to_port)
 		graph_edit.connect_node(from_node, from_port, to_node, to_port)
 		#print(from_node, from_port, to_node, to_port)
 		_getGraphNode(from_node).nextNode=_getGraphNode(to_node)
 		_getGraphNode(from_node)._newConnectionsAdded(from_port,to_port)
 		_getGraphNode(to_node)._newConnectionsAdded(from_port,to_port)
+		#$testLabel.text=str(graph_edit.get_connection_list())
+		_testLabelAdd()
 
 func _on_graph_edit_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
 	#print("discReq")
@@ -168,6 +187,8 @@ func _on_graph_edit_disconnection_request(from_node: StringName, from_port: int,
 	_getGraphNode(from_node).nextNode=null
 	_getGraphNode(from_node)._newConnectionsDisconnected(from_port,to_port)
 	_getGraphNode(to_node)._newConnectionsDisconnected(from_port,to_port)
+	#$testLabel.text=str(graph_edit.get_connection_list())
+	_testLabelAdd()
 	#print(">>>> ",str(_getGraphNode(from_node).nextNode))
 
 func _on_graph_edit_node_selected(_node: Node) -> void:
@@ -194,13 +215,13 @@ func _refresh()->void:
 	pass
 
 
-func _on_run_button_down() -> void:
-	#print(str(graph_edit.get_connection_list()))
-	if(_runCheck()):
-		for child in graph_edit.get_children():
-			if child.name=="startNode":
-				child._eksekusi()
-	pass # Replace with function body.
+#func _on_run_button_down() -> void:
+	##print(str(graph_edit.get_connection_list()))
+	#if(_runCheck()):
+		#for child in graph_edit.get_children():
+			#if child.name=="startNode":
+				#child._eksekusi()
+	#pass # Replace with function body.
 
 func _runCheck()->bool:
 	for child in graph_edit.get_children():
@@ -265,4 +286,13 @@ func _on_language_options_item_selected(index: int) -> void:
 		0:TranslationServer.set_locale("en")
 		1:TranslationServer.set_locale("id")
 		2:TranslationServer.set_locale("ig")
+	pass # Replace with function body.
+
+
+func _on_tab_run_pressed() -> void:
+	if(_runCheck()):
+		#print(str(graph_edit.connections))
+		for child in graph_edit.get_children():
+			if child.name=="startNode":
+				child._eksekusi()
 	pass # Replace with function body.

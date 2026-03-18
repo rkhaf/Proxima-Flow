@@ -1,17 +1,18 @@
-extends AspectRatioContainer
+extends Control
 class_name tabScene
 
 @export var workspace:Workspace
 
-@onready var motherNodes: VBoxContainer = $MarginContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer
+@onready var motherNodes: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer
 
-@onready var motherVariables: VBoxContainer = $MarginContainer/HBoxContainer/tabPanel/TAB_VARIABLES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer/VBoxContainer
-@onready var tabPanel: TabContainer = $MarginContainer/HBoxContainer/tabPanel
+@onready var motherVariables: VBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel/TAB_NODES/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/ScrollContainer/VBoxContaine
+@onready var tabPanel: TabContainer = $MarginContainer/VBoxContainer/HBoxContainer/tabPanel
 
 @onready var add_variable_window: Window = $addVariableWindow
 @onready var add_variable_panel: addVariablePanel = $addVariableWindow/addVariablePanel
 
 #@onready var add_variable_panel: addVariablePanel =$addVariableWindow/ScrollContainer/addVariablePanel
+@onready var slider: PanelContainer = $MarginContainer/VBoxContainer/HBoxContainer/PanelContainer
 
 @onready var option_variable_window:= $optionVariableWindow as Window
 @onready var option_variable_panel:= $optionVariableWindow/optionVariablePanel as OptionVariablePanel
@@ -22,20 +23,51 @@ class_name tabScene
 @onready var varPanelDrag:  = $varDrag/AspectRatioContainer/variablePanel as variablePanel
 @onready var getsetPanelWindow: Window = $getsetPanel
 
+@export var totalVariables:Array[variablePanel]
+
+signal runPressed()
+
 var dragState:bool=false
 var draggedVariable:variablePanel
+var resizing:bool
 
 var totalNodes:Array[Node]
-@export var totalVariables:Array[variablePanel]
 
 var variablePanell:PackedScene=preload("res://scenes/teknikal/variable_panel.tscn")
 
 func _ready() -> void:
 	add_variable_panel.workspace=workspace
 
+func _on_panel_container_mouse_exited() -> void:
+	if(slider.custom_minimum_size.x>10.0):
+		#slider.custom_minimum_size.x=10.0
+		#var tween:=get_tree().create_tween()
+		#tween.tween_property(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
+		#tween.play()
+		Tools._tweener(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
+		pass
+	pass # Replace with function body.
+
 func _on_panel_container_gui_input(event: InputEvent) -> void:
-	if(event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.is_pressed()):
-		tabPanel.visible=!tabPanel.visible
+	if event is InputEventMouseButton:
+		if event.pressed:
+			resizing = true
+		else:
+			resizing = false
+	elif event is InputEventMouseMotion:
+		if resizing:
+			size.x += event.relative.x
+		else:
+			Tools._tweener(slider,"custom_minimum_size",Vector2(25.0,590.07),0.05)
+		#if(event is InputEventMouseMotion):
+			#if(slider.custom_minimum_size.x<=10.0):
+				#var tween:=get_tree().create_tween()
+				#Tools._tweener(slider,"custom_minimum_size",Vector2(25.0,590.07),0.05)
+			#if(event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.is_pressed()):
+			##if(event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.is_pressed()):
+				##tabPanel.visible=!tabPanel.visible
+				#print("yess")
+
 
 func _updateVariables()->void:
 	totalVariables.clear()
@@ -173,8 +205,9 @@ func _forceCloseAllPanel()->void:
 	option_variable_window.hide()
 	varDragWindow.hide()
 	getsetPanelWindow.hide()
-	workspace.addNodePanelScene.hide()
-	workspace.addNodePanelScene._collapseCategories()
+	if workspace!=null:
+		workspace.addNodePanelScene.hide()
+		workspace.addNodePanelScene._collapseCategories()
 
 func _input(event: InputEvent) -> void:
 	#if(event is InputEventAction and event.is_action_pressed("ui_accept")):
@@ -212,17 +245,20 @@ func _on_gui_input(event: InputEvent) -> void:
 	if(event is InputEventMouseButton and event.is_pressed()):
 	#if(event is InputEventMouseMotion):
 		#_forceCloseAllPanel()
-		print("all")
+		#print("all")
+		pass
 	pass # Replace with function body.
 
 
 func _on_mouse_entered() -> void:
-	workspace.pointerContext=self
+	if workspace!=null:
+		workspace.pointerContext=self
 	pass # Replace with function body.
 
 
 func _on_mouse_exited() -> void:
-	workspace.pointerContext=null
+	if workspace!=null:
+		workspace.pointerContext=null
 	pass # Replace with function body.
 
 
@@ -235,4 +271,9 @@ func _on_add_variable_panel_synchronized() -> void:
 		await get_tree().process_frame
 		add_variable_window.size=add_variable_panel.get_combined_minimum_size()
 		
+	pass # Replace with function body.
+
+func _on_run_button_down() -> void:
+	#print("yea bitch")
+	runPressed.emit()
 	pass # Replace with function body.

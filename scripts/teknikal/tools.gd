@@ -67,3 +67,7 @@ func _generatedNewCheckButton(showText:bool=false)->CheckButton:
 	newCheckButton.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if showText:newCheckButton.text="true/false:"
 	return newCheckButton
+
+func _tweener(objek:Object,properti:NodePath,finalVal:Variant,durasi:float)->void:
+	var tween:=get_tree().create_tween()
+	tween.tween_property(objek,properti,finalVal,durasi)

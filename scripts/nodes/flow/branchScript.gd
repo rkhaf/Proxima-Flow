@@ -14,7 +14,7 @@ func _eksekusi()->void:
 	else:
 		value=checkButton.button_pressed
 	if value:
-		print("val")
+		#print("val")
 		_blinkSlot(false,self,2,Color.GREEN)
 		if executeNode[0]:
 			executeNode[0].set_slot_color_left(0,Color.GREEN)
@@ -22,7 +22,7 @@ func _eksekusi()->void:
 			await get_tree().create_timer(0.1).timeout
 			executeNode[0].set_slot_color_left(0,defSlotColor)
 	else:
-		print("val2")
+		#print("val2")
 		_blinkSlot(false,self,3,Color.GREEN)
 		if executeNode[1]:
 			executeNode[1].set_slot_color_left(0,Color.GREEN)
