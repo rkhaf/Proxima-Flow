@@ -40,9 +40,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2pw2e")
 layout_mode = 2
 
 [node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 16
 text = "asd"
+
+[node name="MenuButton" type="MenuButton" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "File"
+item_count = 3
+popup/item_0/text = "Save Project"
+popup/item_0/id = 1
+popup/item_1/text = "Save As"
+popup/item_1/id = 0
+popup/item_2/text = "Open Project"
+popup/item_2/id = 2
 
 [node name="Control" type="Control" parent="VBoxContainer"]
 layout_mode = 2
@@ -85,7 +97,6 @@ workspace = NodePath("../../../..")
 
 [node name="tab" parent="VBoxContainer/Control/Node" node_paths=PackedStringArray("workspace") instance=ExtResource("5_rqxjw")]
 layout_mode = 1
-offset_right = 24.0
 size_flags_horizontal = 2
 workspace = NodePath("../../../..")
 
@@ -114,28 +125,22 @@ text = "RUN"
 
 [node name="printingModuleScene" parent="VBoxContainer/Control/Node" instance=ExtResource("6_2pw2e")]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.914
-anchor_top = 0.037
-anchor_right = 0.975
-anchor_bottom = 0.086
-offset_left = -192.0
+offset_left = 0.0
 offset_top = 0.0
-offset_right = 0.0
+offset_right = 192.0
 offset_bottom = 115.0
-grow_horizontal = 0
 pivot_offset = Vector2(1225, -568)
 
 [node name="Label" type="Label" parent="VBoxContainer/Control/Node"]
 modulate = Color(1, 1, 1, 0.121569)
-layout_mode = 0
-offset_left = 227.0
-offset_top = 14.0
-offset_right = 647.0
-offset_bottom = 130.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 239.0
+offset_top = 34.0
+offset_right = 474.0
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("6_5ntti")
-theme_override_font_sizes/font_size = 85
+theme_override_font_sizes/font_size = 96
 text = "PROXIMA"
 
 [node name="languageOptions" type="OptionButton" parent="VBoxContainer/Control/Node"]
@@ -172,6 +177,7 @@ text = "+"
 metadata/_edit_use_anchors_ = true
 
 [node name="testLabel" type="Label" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 20.0
 offset_top = 416.0

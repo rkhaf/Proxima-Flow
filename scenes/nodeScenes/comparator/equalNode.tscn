@@ -56,11 +56,13 @@ layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
 selected = 0
-item_count = 2
+item_count = 3
 popup/item_0/text = "INT"
 popup/item_0/id = 0
 popup/item_1/text = "FLT"
 popup/item_1/id = 1
+popup/item_2/text = "STR"
+popup/item_2/id = 2
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer3"]
 visible = false
@@ -84,6 +86,11 @@ allow_greater = true
 allow_lesser = true
 update_on_text_changed = true
 
+[node name="aStr" type="LineEdit" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+placeholder_text = "a"
+
 [node name="aFixed" type="LineEdit" parent="HBoxContainer"]
 visible = false
 layout_mode = 2
@@ -99,6 +106,11 @@ allow_greater = true
 allow_lesser = true
 update_on_text_changed = true
 
+[node name="bStr" type="LineEdit" parent="HBoxContainer2"]
+visible = false
+layout_mode = 2
+placeholder_text = "b"
+
 [node name="bFixed" type="LineEdit" parent="HBoxContainer2"]
 visible = false
 layout_mode = 2
@@ -108,4 +120,6 @@ editable = false
 [connection signal="dragged" from="." to="." method="_on_dragged"]
 [connection signal="item_selected" from="HBoxContainer3/compareType" to="." method="_on_compare_type_item_selected"]
 [connection signal="value_changed" from="HBoxContainer/a" to="." method="_on_a_value_changed"]
+[connection signal="text_changed" from="HBoxContainer/aStr" to="." method="_on_line_edit_text_changed"]
 [connection signal="value_changed" from="HBoxContainer2/b" to="." method="_on_b_value_changed"]
+[connection signal="text_changed" from="HBoxContainer2/bStr" to="." method="_on_b_str_text_changed"]

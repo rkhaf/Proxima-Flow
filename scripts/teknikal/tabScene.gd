@@ -46,6 +46,7 @@ func _on_panel_container_mouse_exited() -> void:
 		#tween.tween_property(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
 		#tween.play()
 		Tools._tweener(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
+		#mouse_default_cursor_shape = Control.CURSOR_ARROW
 		pass
 	pass # Replace with function body.
 
@@ -60,6 +61,7 @@ func _on_panel_container_gui_input(event: InputEvent) -> void:
 			size.x += event.relative.x
 		else:
 			Tools._tweener(slider,"custom_minimum_size",Vector2(25.0,590.07),0.05)
+			#mouse_default_cursor_shape = Control.CURSOR_HSIZE
 		#if(event is InputEventMouseMotion):
 			#if(slider.custom_minimum_size.x<=10.0):
 				#var tween:=get_tree().create_tween()

@@ -13,11 +13,17 @@ var labelInFlow:Label
 var b:SpinBox
 var a:SpinBox
 
+var aStr:LineEdit=null
+var bStr:LineEdit=null
+
 var aFixed:LineEdit
 var bFixed:LineEdit
 
 var valueA:float=0
 var valueB:float=0
+
+var valueAStr:String=""
+var valueBStr:String=""
 
 func _ready() -> void:
 	compareType=$HBoxContainer3/compareType as OptionButton
@@ -39,30 +45,62 @@ func _input(_event: InputEvent) -> void:
 	
 func _refresh()->void:
 	if _getNodeInput(0):
-		_lockSlot(true,aFixed,a,"a",_getNodeInput(0)._return())
+		if _getNodeInput(0)._return() is String and aStr!=null:
+			_lockSlot(true,aFixed,a,"a",0,aStr,_getNodeInput(0)._return())
+		else:
+			_lockSlot(true,aFixed,a,"a",_getNodeInput(0)._return())
 	else:
 		if valueA!=a.value:valueA=a.value
-		_lockSlot(false,aFixed,a,"a",valueA)
+		if aStr!=null:
+			if valueAStr!=aStr.text:valueAStr=aStr.text
+			
+		if compareType.selected==2:
+			_lockSlot(false,aFixed,a,"a",valueA,aStr,valueAStr)
+		else:
+			_lockSlot(false,aFixed,a,"a",valueA)
 	
 	if _getNodeInput(1):
-		_lockSlot(true,bFixed,b,"b",_getNodeInput(1)._return())
+		if _getNodeInput(1)._return() is String and bStr!=null:
+			_lockSlot(true,bFixed,b,"b",0,bStr,_getNodeInput(1)._return())
+		else:
+			_lockSlot(true,bFixed,b,"b",_getNodeInput(1)._return())
 	else:
 		if valueB!=b.value:valueB=b.value
-		_lockSlot(false,bFixed,b,"b",valueB)
+		if bStr!=null:
+			if valueBStr!=bStr.text:valueBStr=bStr.text
+			
+		if compareType.selected==2:
+			_lockSlot(false,bFixed,b,"b",valueB,bStr,valueBStr)
+		else:
+			_lockSlot(false,bFixed,b,"b",valueB)
 	#if compareType.selected==0:_changeType(false,0,RecognizedNodes.enumBasicDataType.Integer)
 	#else:_changeType(false,0,RecognizedNodes.enumBasicDataType.Float)
 
-func _lockSlot(lock:bool,lineedit:LineEdit,spinbox:SpinBox,variableAB:String,value:float)->void:
+func _lockSlot(lock:bool,lineedit:LineEdit,spinbox:SpinBox,variableAB:String,value:float,textString:LineEdit=null,valueStr:String="")->void:
 	match lock:
 		true:
 			lineedit.show()
+			#aStr.hide()
+			if textString!=null:textString.hide()
 			spinbox.hide()
 		false:
 			lineedit.hide()
-			spinbox.show()
+			if textString!=null:
+				textString.show()
+				spinbox.hide()
+				#print("comparisonNode, 55")
+			else:
+				#if textString!=null:
+					#textString.hide()
+				#print("comparisonNode, 66")
+				spinbox.show()
 	match variableAB:
-		"a":valueA=value
-		"b":valueB=value
+		"a":
+			valueA=value
+			valueAStr=valueStr
+		"b":
+			valueB=value
+			valueBStr=valueStr
 	pass
 
 func _changeType(leftSide:bool,port:int,type:RecognizedNodes.enumBasicDataType)->void:
@@ -83,8 +121,14 @@ func _newConnectionsAdded(_from_port:int,_to_port:int) -> void:
 func _newConnectionsDisconnected(_from_port:int,_to_port:int)->void:
 	#print("comparison: ",str(self)," - ",str(_to_port))
 	match _to_port:
-		0:valueA=a.value
-		1:valueB=b.value
+		0:
+			valueA=a.value
+			if valueAStr!=null:
+				valueAStr=aStr.text
+		1:
+			valueB=b.value
+			if valueBStr!=null:
+				valueBStr=bStr.text
 	_refresh()
 	pass
 
@@ -117,13 +161,29 @@ func _on_compare_type_item_selected(_index: int) -> void:
 		0:
 			_changeType(true,0,RecognizedNodes.enumBasicDataType.Integer)
 			_changeType(true,1,RecognizedNodes.enumBasicDataType.Integer)
+			aStr.hide()
+			bStr.hide()
+			a.show()
+			b.show()
 			a.step=1
 			b.step=1
 		1:
 			_changeType(true,0,RecognizedNodes.enumBasicDataType.Float)
 			_changeType(true,1,RecognizedNodes.enumBasicDataType.Float)
+			aStr.hide()
+			bStr.hide()
+			a.show()
+			b.show()
 			a.step=0.0001
 			b.step=0.0001
+		2:
+			_changeType(true,0,RecognizedNodes.enumBasicDataType.String)
+			_changeType(true,1,RecognizedNodes.enumBasicDataType.String)
+			aStr.show()
+			bStr.show()
+			a.hide()
+			b.hide()
+			
 	_disconnectCable(self,0)
 	_disconnectCable(self,1)
 	_refresh()

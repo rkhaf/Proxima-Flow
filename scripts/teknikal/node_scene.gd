@@ -3,7 +3,7 @@ class_name nodeScene
 
 var workspace:Workspace=null
 var graphEdit:GraphEdit=null
-var nextNode:nodeScene=null
+var nextNode:Array[nodeScene]=[null]
 
 const defSlotColor:=Color8(159,159,159,255)
 
@@ -36,11 +36,11 @@ func _eksekusi()->void:
 	#self.set_slot_color_right(0,Color.GREEN)
 	_blinkSlot(false,self,0,Color.GREEN)
 	#print("NodeScene, Node Skrg: "+str(self.name))
-	if(nextNode):
-		nextNode.set_slot_color_left(0,Color.GREEN)
-		nextNode._eksekusi()
+	if(nextNode[0]):
+		nextNode[0].set_slot_color_left(0,Color.GREEN)
+		nextNode[0]._eksekusi()
 		await get_tree().create_timer(0.1).timeout
-		nextNode.set_slot_color_left(0,defSlotColor)
+		nextNode[0].set_slot_color_left(0,defSlotColor)
 	#await get_tree().create_timer(0.1).timeout
 	#self.set_slot_color_right(0,defSlotColor)
 

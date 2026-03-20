@@ -4,8 +4,11 @@ extends nodeScene
 @onready var checkButton:= $HBoxContainer/CheckButton as CheckButton 
 @onready var lineEdit:= $HBoxContainer/LineEdit as LineEdit 
 
-var executeNode:Array[nodeScene]=[null,null]
+#var nextNode:Array[nodeScene]=[null,null]
 var value:bool=false
+
+func _ready() -> void:
+	nextNode.append(null)
 
 func _eksekusi()->void:
 	
@@ -16,43 +19,43 @@ func _eksekusi()->void:
 	if value:
 		#print("val")
 		_blinkSlot(false,self,2,Color.GREEN)
-		if executeNode[0]:
-			executeNode[0].set_slot_color_left(0,Color.GREEN)
-			executeNode[0]._eksekusi()
+		if nextNode[0]:
+			nextNode[0].set_slot_color_left(0,Color.GREEN)
+			nextNode[0]._eksekusi()
 			await get_tree().create_timer(0.1).timeout
-			executeNode[0].set_slot_color_left(0,defSlotColor)
+			nextNode[0].set_slot_color_left(0,defSlotColor)
 	else:
 		#print("val2")
 		_blinkSlot(false,self,3,Color.GREEN)
-		if executeNode[1]:
-			executeNode[1].set_slot_color_left(0,Color.GREEN)
-			executeNode[1]._eksekusi()
+		if nextNode[1]:
+			nextNode[1].set_slot_color_left(0,Color.GREEN)
+			nextNode[1]._eksekusi()
 			await get_tree().create_timer(0.1).timeout
-			executeNode[1].set_slot_color_left(0,defSlotColor)
+			nextNode[1].set_slot_color_left(0,defSlotColor)
 
 func _refreshSlot()->void:
-	if !workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,0)):executeNode[0]=null
-	if !workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,1)):executeNode[1]=null
+	if !workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,0)):nextNode[0]=null
+	if !workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,1)):nextNode[1]=null
 	if workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,1)):
 
 		checkButton.hide()
 		lineEdit.show()
-		labelInFlow.text="if ( {0} ):".format([workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,1))._return()])
+		labelInFlow.text="if ( {0} == true ):".format([workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,1))._return()])
 	else:
 
 		checkButton.show()
 		lineEdit.hide()
-		labelInFlow.text="if ( {0} ):".format([checkButton.button_pressed])
+		labelInFlow.text="if ( {0} == true ):".format([checkButton.button_pressed])
 	pass
 
 func _newConnectionsAdded(_from_port:int,_to_port:int) -> void:
-	executeNode[_from_port]=workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,_from_port))
+	nextNode[_from_port]=workspace._getGraphNode(workspace._getGraphNodeByPort(false,self,_from_port))
 	print("cnnct")
 	_refreshSlot()
 	pass
 
 func _newConnectionsDisconnected(_from_port:int,_to_port:int) -> void:
-	executeNode[_from_port]=null
+	nextNode[_from_port]=null
 	print("dscnt")
 	_refreshSlot()
 	pass
