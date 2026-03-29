@@ -12,6 +12,20 @@ var sloTypes:Dictionary={
 	"numerik":5,
 }
 
+func _nodeCategoriesInit()->void:
+	for category in availableNodes.keys():
+		#print("Kategori: "+str(category))
+		for nodeDict in availableNodes.get(category):
+			#var nodeName:String=nodeDict
+			#var nodePath:String=availableNodes.get(category).get(nodeDict)
+			#nodeCategories[nodeName]=category
+			nodeCategories[nodeDict]=category
+	pass
+
+func _ready() -> void:
+	_nodeCategoriesInit()
+	#print(str(nodeCategories))
+
 #var dictColorSlot={
 	#enumBasicDataType.Integer:Color8(179,165,0),
 	#enumBasicDataType.Float:Color8(76,191,0),
@@ -22,6 +36,7 @@ var sloTypes:Dictionary={
 #}
 
 var dictColorSlot={
+	enumBasicDataType.None:Color8(159,159,159),
 	enumBasicDataType.Integer:Color8(88, 156, 255),
 	enumBasicDataType.Float:Color8(82, 214, 142),
 	enumBasicDataType.String:Color8(200, 140, 255),
@@ -44,7 +59,13 @@ enum enumBasicDataTypeShort{None,Int,Flt,Str,Bool,Arr,Grid}
 	#"not equal":"res://scenes/nodeScenes/comparator/notEqualNode.tscn"
 #}
 
+var nodeCategories:Dictionary={
+}
+
 var availableNodes={
+	"CONVERTER":{
+		"TO_STRING_NODE":"res://scenes/nodeScenes/converter/strNode.tscn"
+	},
 	"ARITHMETIC_OPERATORS":{
 		"PLUS_NODE":"res://scenes/nodeScenes/arithmeticOperator/arithmeticPlusNode.tscn",
 		"MINUS_NODE":"res://scenes/nodeScenes/arithmeticOperator/arithmeticMinusNode.tscn",

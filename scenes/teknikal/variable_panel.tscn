@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cr3n15htq414u"]
 
-[ext_resource type="Script" path="res://scripts/teknikal/variable_panel.gd" id="1_p6g68"]
+[ext_resource type="Script" uid="uid://27cdnb0kk4qr" path="res://scripts/teknikal/variable_panel.gd" id="1_p6g68"]
 [ext_resource type="Theme" uid="uid://3w18kk3x234k" path="res://assets/theme/default_theme.tres" id="2_q2l8n"]
 
 [sub_resource type="Image" id="Image_p6g68"]

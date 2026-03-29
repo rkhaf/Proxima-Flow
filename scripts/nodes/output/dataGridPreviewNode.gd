@@ -7,9 +7,15 @@ var dataGrid:Array
 @onready var baris:  = $Control/baris as HBoxContainer
 @onready var element_holder:  = $elementHolder as VBoxContainer
 
+func _ready() -> void:
+	#category="OUTPUT_NODES"
+	set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.DataGrid))
+	set_slot_type_left(2,RecognizedNodes.enumBasicDataType.DataGrid)
+
 func _eksekusi()->void:
 	if workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,1)):
-		_blinkSlot(true,self,2,Color.YELLOW,self.get_slot_color_left(2))
+		#_blinkSlot(true,self,2,Color.YELLOW,self.get_slot_color_left(2))
+		_blinkSlot(true,self,2,Color.YELLOW,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.values()[self.get_input_port_type(2)]))
 		dataGrid=workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,1))._return()
 		label.text=str(dataGrid.size()) + " * "+str(dataGrid[0].size())
 		

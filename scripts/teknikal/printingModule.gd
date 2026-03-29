@@ -136,16 +136,16 @@ func _on_h_box_container_gui_input(event: InputEvent) -> void:
 			start_mouse = event.global_position
 			start_pos = self.position
 			
-	elif event is InputEventMouseMotion and dragging:
-		print("MASUK MOTION")
-		print("BEFORE:", position)
-		position += Vector2(50, 0)
-		print("AFTER:", position)
+	#elif event is InputEventMouseMotion and dragging:
+		#print("MASUK MOTION")
+		#print("BEFORE:", position)
+		#position += Vector2(50, 0)
+		#print("AFTER:", position)
 			
-	#if event is InputEventMouseMotion and dragging:
-		#var delta = event.global_position - start_mouse
-		##await get_tree().process_frame
-		#self.position = start_pos + delta
+	if event is InputEventMouseMotion and dragging:
+		var delta = event.global_position - start_mouse
+		await get_tree().process_frame
+		self.position = start_pos + delta
 		
 		#temp = start_pos + delta
 			#print(self.global_position)

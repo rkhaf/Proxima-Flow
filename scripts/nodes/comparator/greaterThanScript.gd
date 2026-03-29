@@ -2,6 +2,7 @@ extends comparisonNode
 
 func _return()->bool:
 	_refresh()
+	super._return()
 	return (valueA>valueB)
 
 func _refresh()->void:

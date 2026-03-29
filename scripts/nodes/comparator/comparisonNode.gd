@@ -38,6 +38,10 @@ func _ready() -> void:
 
 
 func _return()->Variant:
+	super._return()
+	#if workspace._getGraphNode(workspace._getGraphNodeByPort(true,self,0)):
+		#_blinkSlot(true,self,0,Color.YELLOW,self.get_slot_color_left(0))
+	#_blinkSlot(false,self,0,Color.YELLOW,self.get_slot_color_left(0))
 	return false
 	
 func _input(_event: InputEvent) -> void:
@@ -123,11 +127,11 @@ func _newConnectionsDisconnected(_from_port:int,_to_port:int)->void:
 	match _to_port:
 		0:
 			valueA=a.value
-			if valueAStr!=null:
+			if valueAStr!=null and aStr!=null:
 				valueAStr=aStr.text
 		1:
 			valueB=b.value
-			if valueBStr!=null:
+			if valueBStr!=null and bStr!=null:
 				valueBStr=bStr.text
 	_refresh()
 	pass
@@ -161,8 +165,9 @@ func _on_compare_type_item_selected(_index: int) -> void:
 		0:
 			_changeType(true,0,RecognizedNodes.enumBasicDataType.Integer)
 			_changeType(true,1,RecognizedNodes.enumBasicDataType.Integer)
-			aStr.hide()
-			bStr.hide()
+			if aStr!=null and bStr!=null:
+				aStr.hide()
+				bStr.hide()
 			a.show()
 			b.show()
 			a.step=1
@@ -170,8 +175,9 @@ func _on_compare_type_item_selected(_index: int) -> void:
 		1:
 			_changeType(true,0,RecognizedNodes.enumBasicDataType.Float)
 			_changeType(true,1,RecognizedNodes.enumBasicDataType.Float)
-			aStr.hide()
-			bStr.hide()
+			if aStr!=null and bStr!=null:
+				aStr.hide()
+				bStr.hide()
 			a.show()
 			b.show()
 			a.step=0.0001

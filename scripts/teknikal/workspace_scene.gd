@@ -3,13 +3,14 @@ class_name Workspace
 
 const ADD_VARIABLE_SCENE = preload("res://scenes/teknikal/addVariableScene.tscn")
 
-@onready var addNodePanelScene: PanelContainer = $VBoxContainer/Control/Node/AddNodePanelScene
+@onready var addNodePanelScene: addNodePanelSceneClass = $VBoxContainer/Control/Node/AddNodePanelScene
 @onready var graph_edit: GraphEdit = $VBoxContainer/Control/GraphEdit
 @onready var printing_module_scene:= $VBoxContainer/Control/Node/printingModuleScene as PrintingModule
 @export var tab:tabScene
 
 var totalVariables:Array[variablePanel]
 var pointerContext:Node=null
+var selectedNodes:Array=[]
 
 func _ready() -> void:
 	_refresh()
@@ -89,8 +90,17 @@ func _on_graph_edit_disconnection_request(from_node: StringName, from_port: int,
 	_refresh()
 
 func _on_graph_edit_node_selected(_node: Node) -> void:
-
+	if not _node in selectedNodes:
+		selectedNodes.append(_node)
 	pass # Replace with function body.
+
+func _on_graph_edit_node_deselected(_node: Node) -> void:
+	if _node in selectedNodes:
+		selectedNodes.erase(selectedNodes.get(selectedNodes.find(_node)))
+	pass # Replace with function body.
+
+#func _input(event: InputEvent) -> void:
+	#print(str(selectedNodes))
 
 func _on_graph_edit_popup_request(at_position: Vector2) -> void:
 
@@ -104,21 +114,26 @@ func _on_graph_edit_delete_nodes_request(nodes: Array[StringName]) -> void:
 	await get_tree().create_timer(0.01).timeout
 	_refresh()
 
+
 func _analyzeFlow()->void:
-	print("\n------------\n")
+	#print("\n------------\n")
 	for node in graph_edit.get_children():
 		if(node is nodeScene):
 			#print("yea "+str(node))
 			#node.nextNode.clear()
 			for portIndex in range(len(node.nextNode)):
 				node.nextNode[portIndex]=null;
+	#print("\n//////"+str(graph_edit.get_connection_list())+"//////\n")
 	for conn in graph_edit.get_connection_list():
 		var nodeSkrg:=_getGraphNode(conn.get("from_node")) as nodeScene
 		var portSkrg:int=int(conn.get("from_port"))
 		var nodeTarget:=_getGraphNode(conn.get("to_node")) as nodeScene
 		var portTarget:int=int(conn.get("to_port"))
 		
-		nodeSkrg.nextNode[portSkrg]=nodeTarget
+		if nodeSkrg.get_output_port_type(portSkrg)==0 and nodeTarget.get_input_port_type(portTarget)==0:
+			nodeSkrg.nextNode[portSkrg]=nodeTarget
+			#print("=====\n"+str(nodeSkrg))
+			#print(str(nodeSkrg.nextNode))
 
 func _refresh()->void:
 	tab._updateNodes(graph_edit.get_children().filter(func(drs):return drs.name!="_connection_layer"))
@@ -150,6 +165,7 @@ func _spawnGetVarNode(varPanel:variablePanel)->void:
 	node._setVariableTarget(varPanel)
 	node.position_offset=(graph_edit.get_global_mouse_position()/graph_edit.zoom)+(graph_edit.scroll_offset/graph_edit.zoom)
 	node.workspace=self
+	node.graphEdit=graph_edit
 	_refresh()
 	pass
 
@@ -160,6 +176,7 @@ func _spawnSetVarNode(varPanel:variablePanel)->void:
 	node._setVariableTarget(varPanel)
 	node.position_offset=(graph_edit.get_global_mouse_position()/graph_edit.zoom)+(graph_edit.scroll_offset/graph_edit.zoom)
 	node.workspace=self
+	node.graphEdit=graph_edit
 	_refresh()
 	pass
 
@@ -179,3 +196,49 @@ func _on_tab_run_pressed() -> void:
 				child._eksekusi()
 				pass
 	pass # Replace with function body.
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
+	pass # Replace with function body.
+
+
+func _on_graph_edit_copy_nodes_request() -> void:
+	pass # Replace with function body.
+
+
+func _on_graph_edit_duplicate_nodes_request() -> void:
+	if len(selectedNodes)>0:
+		print("=====\nworkspaceScene, nodeTerseleksi: "+str(selectedNodes))
+		for node in selectedNodes:
+			var asser:=node as nodeScene
+			#print("workspaceScene,1:")
+			#print("workspaceScene,copy: "+str(node.title))
+			#print("workspaceScene,copy: "+str(RecognizedNodes.availableNodes.get()))
+			var newNode:= addNodePanelScene._nodeSpawn(node,node) as nodeScene
+			#var newNode:= addNodePanelScene._nodeSpawn("PRINT_NODE",node) as nodeScene
+			#var newNode:= node.duplicate() as nodeScene
+			#node=newNode
+			#graph_edit.node
+			#graph_edit.dese
+			selectedNodes[selectedNodes.find(node)]=newNode
+			#print("workspaceScene,1: "+str(node))
+			#print("workspaceScene,2: "+str(newNode))
+			#print("workspaceScene,3: "+str(selectedNodes[selectedNodes.find(newNode)]))
+			#print("workspaceScene,4: "+str(selectedNodes.find(newNode)))
+		for child in graph_edit.get_children():
+			if child is nodeScene:
+				if child in selectedNodes:
+					child.selected=true
+				else:
+					child.selected=false
+		#for node in selectedNodes:
+			#var asser:=node as nodeScene
+			#asser.selected=true
+			#print(str(asser))
+			#graph_edit.set_selected(node)
+		print("=====\n")
+	pass # Replace with function body.
+
+#func _input(event: InputEvent) -> void:
+	#print(str(selectedNodes))

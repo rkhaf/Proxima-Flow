@@ -44,8 +44,8 @@ script = ExtResource("2_cshdh")
 modulate = Color(0.622881, 0.622881, 0.622881, 1)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-text = "R₁ = R₁ + 1R₂"
+theme_override_font_sizes/font_size = 18
+text = "R[1] = R[1] + 1R[2]"
 
 [node name="HSeparator" type="HSeparator" parent="."]
 layout_mode = 2

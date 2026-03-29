@@ -26,6 +26,7 @@ layout_mode = 3
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 212.0
+offset_bottom = -2.0
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -33,10 +34,12 @@ theme = ExtResource("1_tj3ky")
 script = ExtResource("1_acg36")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(-7.8, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 5
@@ -57,7 +60,6 @@ size_flags_horizontal = 3
 current_tab = 0
 
 [node name="TAB_NODES" type="TabBar" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel"]
-custom_minimum_size = Vector2(0, 554.47)
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -88,7 +90,6 @@ layout_mode = 2
 
 [node name="TAB_VARIABLES" type="TabBar" parent="MarginContainer/VBoxContainer/HBoxContainer/tabPanel"]
 visible = false
-custom_minimum_size = Vector2(0, 560)
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -134,7 +135,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(10, 590.07)
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 10
 
