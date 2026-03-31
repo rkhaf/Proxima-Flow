@@ -8,6 +8,11 @@ class_name PrintingModule
 var resizing = false
 var resize_mode = ""
 
+var dragging = false
+#var start_mouse
+var start_pos
+
+var temp
 var start_mouse = Vector2.ZERO
 var start_size = Vector2.ZERO
 var start_position = Vector2.ZERO
@@ -67,7 +72,7 @@ func _on_margin_container_2_gui_input(event: InputEvent) -> void:
 	# =====================
 	# START RESIZE
 	# =====================
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		resizing = true
 		start_mouse = event.global_position
 		start_size = size
@@ -98,15 +103,17 @@ func _on_margin_container_2_gui_input(event: InputEvent) -> void:
 			new_size.x = start_size.x + delta.x
 
 		if "l" in resize_mode:
-			new_size.x = start_size.x - delta.x
-			new_position.x = start_position.x + delta.x
+			var clamped_delta = min(delta.x, start_size.x - 86)
+			new_size.x = start_size.x - clamped_delta
+			new_position.x = start_position.x + clamped_delta
 
 		if "b" in resize_mode:
 			new_size.y = start_size.y + delta.y
 
 		if "t" in resize_mode:
-			new_size.y = start_size.y - delta.y
-			new_position.y = start_position.y + delta.y
+			var clamped_delta = min(delta.y, start_size.y - 50)
+			new_size.y = start_size.y - clamped_delta
+			new_position.y = start_position.y + clamped_delta
 
 		# biar gak minus / terlalu kecil
 		new_size.x = max(new_size.x, 50)
@@ -115,4 +122,34 @@ func _on_margin_container_2_gui_input(event: InputEvent) -> void:
 		size = new_size
 		position = new_position
 			
+	pass # Replace with function body.
+
+#func _process(delta):
+	#print("\n\n\nREAL POS:", global_position)
+	#print(str(self))
+
+func _on_h_box_container_gui_input(event: InputEvent) -> void:
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		dragging = event.pressed
+		if dragging:
+			start_mouse = event.global_position
+			start_pos = self.position
+			
+	#elif event is InputEventMouseMotion and dragging:
+		#print("MASUK MOTION")
+		#print("BEFORE:", position)
+		#position += Vector2(50, 0)
+		#print("AFTER:", position)
+			
+	if event is InputEventMouseMotion and dragging:
+		var delta = event.global_position - start_mouse
+		await get_tree().process_frame
+		self.position = start_pos + delta
+		
+		#temp = start_pos + delta
+			#print(self.global_position)
+	#print(str(self.position))
+	#print(str(temp))
+	#print(str(event is InputEventMouseMotion and dragging))
 	pass # Replace with function body.

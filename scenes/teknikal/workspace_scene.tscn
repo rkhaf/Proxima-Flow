@@ -39,10 +39,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2pw2e")
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+[node name="exit" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "asd"
+theme_override_font_sizes/font_size = 16
+text = "Exit"
+
+[node name="MenuButton" type="MenuButton" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "File"
+item_count = 3
+popup/item_0/text = "Save Project"
+popup/item_0/id = 1
+popup/item_1/text = "Save As"
+popup/item_1/id = 0
+popup/item_2/text = "Open Project"
+popup/item_2/id = 2
 
 [node name="Control" type="Control" parent="VBoxContainer"]
 layout_mode = 2
@@ -57,6 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 right_disconnects = true
+zoom_step = 1.0
 show_menu = false
 
 [node name="Node" type="Control" parent="VBoxContainer/Control"]
@@ -85,7 +97,6 @@ workspace = NodePath("../../../..")
 
 [node name="tab" parent="VBoxContainer/Control/Node" node_paths=PackedStringArray("workspace") instance=ExtResource("5_rqxjw")]
 layout_mode = 1
-offset_right = 24.0
 size_flags_horizontal = 2
 workspace = NodePath("../../../..")
 
@@ -115,28 +126,38 @@ text = "RUN"
 [node name="printingModuleScene" parent="VBoxContainer/Control/Node" instance=ExtResource("6_2pw2e")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.914
-anchor_top = 0.037
-anchor_right = 0.975
-anchor_bottom = 0.086
-offset_left = -192.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 115.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -269.0
+offset_top = 15.0
+offset_right = -25.0
 grow_horizontal = 0
 pivot_offset = Vector2(1225, -568)
 
 [node name="Label" type="Label" parent="VBoxContainer/Control/Node"]
 modulate = Color(1, 1, 1, 0.121569)
-layout_mode = 0
-offset_left = 227.0
-offset_top = 14.0
-offset_right = 647.0
-offset_bottom = 130.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 239.0
+offset_top = 34.0
+offset_right = 474.0
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("6_5ntti")
-theme_override_font_sizes/font_size = 85
+theme_override_font_sizes/font_size = 96
 text = "PROXIMA"
+
+[node name="Label2" type="Label" parent="VBoxContainer/Control/Node"]
+modulate = Color(1, 1, 1, 0.121569)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 239.0
+offset_top = 137.0
+offset_right = 771.0
+offset_bottom = 179.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_5ntti")
+theme_override_font_sizes/font_size = 32
+text = "betaTest_0.2"
 
 [node name="languageOptions" type="OptionButton" parent="VBoxContainer/Control/Node"]
 visible = false
@@ -180,11 +201,16 @@ offset_bottom = 433.0
 theme_override_font_sizes/font_size = 14
 text = "asdasdasdasdasdasdasda"
 
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/exit" to="." method="_on_exit_pressed"]
 [connection signal="connection_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_connection_request"]
+[connection signal="copy_nodes_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_copy_nodes_request"]
 [connection signal="delete_nodes_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_delete_nodes_request"]
 [connection signal="disconnection_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_disconnection_request"]
+[connection signal="duplicate_nodes_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_duplicate_nodes_request"]
 [connection signal="gui_input" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_gui_input"]
+[connection signal="node_deselected" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_node_deselected"]
 [connection signal="node_selected" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_node_selected"]
+[connection signal="paste_nodes_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_paste_nodes_request"]
 [connection signal="popup_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_popup_request"]
 [connection signal="runPressed" from="VBoxContainer/Control/Node/tab" to="." method="_on_tab_run_pressed"]
 [connection signal="button_down" from="VBoxContainer/Control/Node/eksekutor/HBoxContainer/run" to="." method="_on_run_button_down"]

@@ -89,6 +89,7 @@ func _generateNew(varName: String, varDataType: RecognizedNodes.enumBasicDataTyp
 	variableType=varDataType
 	variableValue=varValue
 	variableValueOnRun=variableValue
+	print("variablePanel1: ")
 	_synchronize()
 	pass
 

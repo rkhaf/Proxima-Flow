@@ -2,6 +2,7 @@ extends comparisonNode
 
 func _return()->Variant:
 	_refresh()
+	super._return()
 	return int((valueA+valueB)) if compareType.selected==0 else (valueA+valueB)
 
 func _refresh()->void:

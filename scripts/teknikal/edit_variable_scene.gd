@@ -3,7 +3,6 @@ class_name editVariablePanel
 
 signal editConfirmed(varName:String,varValue:Variant)
 signal editCancelled
-
 #@onready var varNameLabel:= $MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/LineEdit as LineEdit
 #@onready var value_input_boolean:= $MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/dynamicPanel/valueInputBoolean  as CheckButton
 #@onready var value_input_numeric:= $MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/dynamicPanel/valueInputNumeric as SpinBox
@@ -56,6 +55,7 @@ func _setData(varPanel:variablePanel)->void:
 	#inputtedValue
 	#inputtedDataName=name
 	#selectedDataType=dataType
+	
 	_synchronize()
 	pass
 

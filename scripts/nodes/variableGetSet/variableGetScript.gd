@@ -42,6 +42,7 @@ func _refresh()->void:
 
 func _return()->Variant:
 	#_initializeValue()
+	super._return()
 	_refresh()
 	#print("onran di get: ",str(selectedVariable.variableValueOnRun))
 	#selectedVariable._synchronize()

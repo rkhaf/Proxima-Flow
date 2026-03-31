@@ -7,10 +7,11 @@ class_name variableSetNode
 @onready var elements_container:= $VBoxContainer/VBoxContainer/elementsContainer as PanelContainer
 @onready var element:= $Node/element as PanelContainer
 
-
+@onready var dynamic_panel:  = $VBoxContainer/VBoxContainer/dynamicPanel as PanelContainer
 @onready var valueInputBoolean:= $VBoxContainer/VBoxContainer/dynamicPanel/valueInputBoolean as  CheckButton 
 @onready var valueInputNumeric:= $VBoxContainer/VBoxContainer/dynamicPanel/valueInputNumeric as  SpinBox 
 @onready var valueInputString:= $VBoxContainer/VBoxContainer/dynamicPanel/valueInputString as  LineEdit 
+@onready var add_element_button:  = $VBoxContainer/addElementButton as Button
 
 var deletedVariable:bool=false
 var targetVarPanel:variablePanel=null
@@ -71,25 +72,34 @@ func _setVariableTarget(varPanel:variablePanel)->void:
 	varNameLabel.text=varPanel.variableName
 	targetVarPanel=varPanel
 	match varPanel.variableType:
-		RecognizedNodes.enumBasicDataType.Integer:#int
+		RecognizedNodes.enumBasicDataType.Integer,RecognizedNodes.enumBasicDataType.Float:#int
+			dynamic_panel.show()
+			add_element_button.hide()
 			valueInputNumeric.show()
 			valueInputBoolean.hide()
 			valueInputString.hide()
-			self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Integer))
-			pass
-		RecognizedNodes.enumBasicDataType.Float:#flt
-			valueInputNumeric.show()
-			valueInputBoolean.hide()
-			valueInputString.hide()
-			self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Float))
-			pass
+			if varPanel.variableType==RecognizedNodes.enumBasicDataType.Integer:
+				self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Integer))
+			else:
+				self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Float))
+			#pass
+		#RecognizedNodes.enumBasicDataType.Float:#flt
+			#valueInputNumeric.show()
+			#valueInputBoolean.hide()
+			#valueInputString.hide()
+			#self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Float))
+			#pass
 		RecognizedNodes.enumBasicDataType.String:#str
+			dynamic_panel.show()
+			add_element_button.hide()
 			valueInputNumeric.hide()
 			valueInputBoolean.hide()
 			valueInputString.show()
 			self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.String))
 			pass
 		RecognizedNodes.enumBasicDataType.Boolean:#bool
+			dynamic_panel.show()
+			add_element_button.hide()
 			valueInputNumeric.hide()
 			valueInputBoolean.show()
 			valueInputString.hide()
@@ -97,6 +107,8 @@ func _setVariableTarget(varPanel:variablePanel)->void:
 			pass
 		RecognizedNodes.enumBasicDataType.Array:#Array
 			#print(str(varPanel.variableValueOnRun))
+			dynamic_panel.hide()
+			add_element_button.show()
 			self.set_slot_type_left(2,RecognizedNodes.enumBasicDataType.Array)
 			self.set_slot_color_left(2,RecognizedNodes.dictColorSlot.get(RecognizedNodes.enumBasicDataType.Array))
 			for child in elements_container.get_child(0).get_children():

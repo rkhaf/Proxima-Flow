@@ -28,6 +28,7 @@ class_name tabScene
 
 signal runPressed()
 
+var tempSize:Vector2=size
 var dragState:bool=false
 var draggedVariable:variablePanel
 var resizing:bool
@@ -45,7 +46,8 @@ func _on_panel_container_mouse_exited() -> void:
 		#var tween:=get_tree().create_tween()
 		#tween.tween_property(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
 		#tween.play()
-		Tools._tweener(slider,"custom_minimum_size",Vector2(10.0,590.07),0.05)
+		Tools._tweener(slider,"custom_minimum_size",Vector2(10.0,0),0.05)
+		#mouse_default_cursor_shape = Control.CURSOR_ARROW
 		pass
 	pass # Replace with function body.
 
@@ -57,9 +59,25 @@ func _on_panel_container_gui_input(event: InputEvent) -> void:
 			resizing = false
 	elif event is InputEventMouseMotion:
 		if resizing:
-			size.x += event.relative.x
+			#if size.x<get_viewport_rect().size.x/2:
+			
+			#size.x += event.relative.x
+			#size.x=clampf(size.x,0,get_viewport_rect().size.x/1.5)
+			
+			tempSize.x += event.relative.x
+			tempSize.x=clampf(tempSize.x,0,get_viewport_rect().size.x/1.5)
+			if tempSize.x<=212+20 and tempSize.x>=212-20:
+				size.x=212
+			else:
+				size.x=tempSize.x
+			#print(str(tempSize.x))
+			#if size.x
 		else:
-			Tools._tweener(slider,"custom_minimum_size",Vector2(25.0,590.07),0.05)
+			Tools._tweener(slider,"custom_minimum_size",Vector2(25.0,0),0.05)
+	#print("tabScene: "+str(tabPanel.size))
+	#print("tabScene2: "+str(tabPanel.get_combined_minimum_size()))
+	
+			#mouse_default_cursor_shape = Control.CURSOR_HSIZE
 		#if(event is InputEventMouseMotion):
 			#if(slider.custom_minimum_size.x<=10.0):
 				#var tween:=get_tree().create_tween()

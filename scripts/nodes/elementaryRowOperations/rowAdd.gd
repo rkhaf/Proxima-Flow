@@ -56,12 +56,12 @@ func _refreshSlot()->void:
 		r_1.max_value=3
 		r_2.max_value=3
 		
-	label.text="R%s = R%s %s %sR%s" %[
-		str(Tools.getSubscript(r1)),
-		str(Tools.getSubscript(r1)),
+	label.text="R[%s] = R[%s] %s %sR[%s]" %[
+		str(r1),
+		str(r1),
 		str(operator.text),
 		str(constanta),
-		Tools.getSubscript(r2)
+		r2
 	]
 
 	

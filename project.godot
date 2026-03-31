@@ -11,14 +11,19 @@ config_version=5
 [application]
 
 config/name="Proxima Flow"
-run/main_scene="uid://duy16yd7f7c1h"
+config/version="0.1"
+run/main_scene="uid://gyxn7r6n6b2p"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/use_filter=false
+config/icon="uid://cd7g3jgpyrkrm"
 
 [autoload]
 
 RecognizedNodes="*res://scripts/teknikal/recognizedNodes.gd"
 Tools="*res://scripts/teknikal/tools.gd"
+FileManager="*res://scripts/teknikal/fileManager.gd"
+TransitionManager="*res://scenes/teknikal/transitionManager.tscn"
 
 [display]
 
@@ -37,6 +42,11 @@ enabled=PackedStringArray("res://addons/gd-texture-export-addon-master/plugin.cf
 addNewNodeShortcut={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":65,"location":0,"echo":false,"script":null)
+]
+}
+copyNode={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":true,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 
