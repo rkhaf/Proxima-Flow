@@ -68,6 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 right_disconnects = true
+zoom_step = 1.0
 show_menu = false
 
 [node name="Node" type="Control" parent="VBoxContainer/Control"]
@@ -192,7 +193,6 @@ text = "+"
 metadata/_edit_use_anchors_ = true
 
 [node name="testLabel" type="Label" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 20.0
 offset_top = 416.0
@@ -210,6 +210,7 @@ text = "asdasdasdasdasdasdasda"
 [connection signal="gui_input" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_gui_input"]
 [connection signal="node_deselected" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_node_deselected"]
 [connection signal="node_selected" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_node_selected"]
+[connection signal="paste_nodes_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_paste_nodes_request"]
 [connection signal="popup_request" from="VBoxContainer/Control/GraphEdit" to="." method="_on_graph_edit_popup_request"]
 [connection signal="runPressed" from="VBoxContainer/Control/Node/tab" to="." method="_on_tab_run_pressed"]
 [connection signal="button_down" from="VBoxContainer/Control/Node/eksekutor/HBoxContainer/run" to="." method="_on_run_button_down"]

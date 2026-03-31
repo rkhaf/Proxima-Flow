@@ -3,14 +3,17 @@ class_name Workspace
 
 const ADD_VARIABLE_SCENE = preload("res://scenes/teknikal/addVariableScene.tscn")
 
-@onready var addNodePanelScene: addNodePanelSceneClass = $VBoxContainer/Control/Node/AddNodePanelScene
+@onready var addNodePanelScene: = $VBoxContainer/Control/Node/AddNodePanelScene as addNodePanelSceneClass
 @onready var graph_edit: GraphEdit = $VBoxContainer/Control/GraphEdit
 @onready var printing_module_scene:= $VBoxContainer/Control/Node/printingModuleScene as PrintingModule
 @export var tab:tabScene
 
 var totalVariables:Array[variablePanel]
 var pointerContext:Node=null
-var selectedNodes:Array=[]
+var selectedNodes:Array[nodeScene]=[]
+
+var mappingNode:Dictionary={}
+var clipboardNodes:Array[nodeScene]=[]
 
 func _ready() -> void:
 	_refresh()
@@ -204,41 +207,115 @@ func _on_exit_pressed() -> void:
 
 
 func _on_graph_edit_copy_nodes_request() -> void:
-	pass # Replace with function body.
+	clipboardNodes=selectedNodes.duplicate()
 
+func _on_graph_edit_paste_nodes_request(mousePos:bool=true) -> void:
+	mappingNode.clear()
+	var newNodes:Array[nodeScene]=addNodePanelScene._pasteNode(clipboardNodes,mousePos)
+	var tempOfFreedObjects:Array[int]=[]
+	#print("newNodes: "+str(newNodes))
+	print("clipboardNodesOld: "+str(clipboardNodes))
+	#print("mappingNode: "+str(mappingNode))
+	for index in range(len(clipboardNodes)-1,-1,-1):
+		#print("element: "+str(clipboardNodes[index])+" valid?: "+str(is_instance_valid(clipboardNodes[index])))
+		if is_instance_valid(clipboardNodes[index])==false:
+			clipboardNodes.remove_at(index)
+			#tempOfFreedObjects.append(index)
+
+	print("clipboardNodesNew: "+str(clipboardNodes))
+	for index in range(len(clipboardNodes)):
+		#if len(newNodes)==len(clipboardNodes):
+		#print(str(is_instance_valid(clipboardNodes[index])))
+		if is_instance_valid(clipboardNodes[index]):
+			#print("clipboardIndex: "+str(clipboardNodes[index]))
+			#print("newNodesIndex: "+str(newNodes[index]))
+			mappingNode[clipboardNodes[index]]=newNodes[index]
+		else:clipboardNodes.erase(index)
+	#print("clipboardNodes: "+str(clipboardNodes))
+	#print("newNodes: "+str(newNodes))
+	
+	
+	for conn in graph_edit.get_connection_list():
+		var fromNode:=_getGraphNode(conn.from_node)
+		var toNode:=_getGraphNode(conn.to_node)
+
+		if fromNode in clipboardNodes and toNode in clipboardNodes:
+			#var newFrom:nodeScene=null
+			#if mappingNode[fromNode]!=null:
+				#newFrom = mappingNode[fromNode]
+			print(str(mappingNode)+" = "+str(fromNode))
+			var newFrom := mappingNode[fromNode] as nodeScene
+			var newTo := mappingNode[toNode] as nodeScene
+			fromNode.selected=false
+			toNode.selected=false
+			newFrom.selected=true
+			newTo.selected=true
+			
+			graph_edit.connect_node(newFrom.name,conn.from_port,newTo.name,conn.to_port)
+	#mappingNode.clear()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		$testLabel.text=str(mappingNode)
+
+#func _on_graph_edit_paste_nodes_request(refPos:bool=false) -> void:
+	#mappingNode.clear()
+	#if len(clipboardNodes)<=1:
+		#addNodePanelScene._nodeSpawnAndMove(clipboardNodes)
+		##for node in clipboardNodes:
+			##var newNode:nodeScene=null
+			##if refPos:
+				##newNode=addNodePanelScene._nodeSpawn(node,node) as nodeScene
+			##else:
+				##newNode=addNodePanelScene._nodeSpawn(node,null) as nodeScene
+			##mappingNode[node]=newNode
+		##
+		##for conn in graph_edit.get_connection_list():
+			##var fromNode:=_getGraphNode(conn.from_node)
+			##var toNode:=_getGraphNode(conn.to_node)
+##
+			##if fromNode in clipboardNodes and toNode in clipboardNodes:
+				##var newFrom := mappingNode[fromNode] as nodeScene
+				##var newTo := mappingNode[toNode] as nodeScene
+				##fromNode.selected=false
+				##toNode.selected=false
+				##newFrom.selected=true
+				##newTo.selected=true
+				##
+				##graph_edit.connect_node(newFrom.name,conn.from_port,newTo.name,conn.to_port)
+	#else:
+		#addNodePanelScene._nodeSpawnAndMove(clipboardNodes)
+
+#func _input(event: InputEvent) -> void:
+	#print("Copied: "+str(clipboardNodes)+" = Selected: "+str(selectedNodes))
 
 func _on_graph_edit_duplicate_nodes_request() -> void:
-	if len(selectedNodes)>0:
-		print("=====\nworkspaceScene, nodeTerseleksi: "+str(selectedNodes))
-		for node in selectedNodes:
-			var asser:=node as nodeScene
-			#print("workspaceScene,1:")
-			#print("workspaceScene,copy: "+str(node.title))
-			#print("workspaceScene,copy: "+str(RecognizedNodes.availableNodes.get()))
-			var newNode:= addNodePanelScene._nodeSpawn(node,node) as nodeScene
-			#var newNode:= addNodePanelScene._nodeSpawn("PRINT_NODE",node) as nodeScene
-			#var newNode:= node.duplicate() as nodeScene
-			#node=newNode
-			#graph_edit.node
-			#graph_edit.dese
-			selectedNodes[selectedNodes.find(node)]=newNode
-			#print("workspaceScene,1: "+str(node))
-			#print("workspaceScene,2: "+str(newNode))
-			#print("workspaceScene,3: "+str(selectedNodes[selectedNodes.find(newNode)]))
-			#print("workspaceScene,4: "+str(selectedNodes.find(newNode)))
-		for child in graph_edit.get_children():
-			if child is nodeScene:
-				if child in selectedNodes:
-					child.selected=true
-				else:
-					child.selected=false
+	_on_graph_edit_copy_nodes_request()
+	_on_graph_edit_paste_nodes_request(false)
+	pass
+
+#func _on_graph_edit_duplicate_nodes_request() -> void:
+	#if len(selectedNodes)>0:
+		#print("=====\nworkspaceScene, nodeTerseleksi: "+str(selectedNodes))
+		##for conn in graph_edit.has_connections()
+		#var koneksi:Array[Dictionary]=[]
+		#
+		##print(str(graph_edit.get_connection_list()))
+		##print(str(self.name))
 		#for node in selectedNodes:
-			#var asser:=node as nodeScene
-			#asser.selected=true
-			#print(str(asser))
-			#graph_edit.set_selected(node)
-		print("=====\n")
-	pass # Replace with function body.
+			#if node!=null:
+				#var asser:=node as nodeScene
+				#for conn in graph_edit.get_connection_list():
+					#if conn.from_node==node.name:
+						#koneksi.append(conn)
+				#var newNode:= addNodePanelScene._nodeSpawn(node,node) as nodeScene
+				#selectedNodes[selectedNodes.find(node)]=newNode
+			#for child in graph_edit.get_children():
+				#if child is nodeScene:
+					#if child in selectedNodes:
+						#child.selected=true
+					#else:
+						#child.selected=false
 
 #func _input(event: InputEvent) -> void:
 	#print(str(selectedNodes))

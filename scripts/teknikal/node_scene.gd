@@ -7,7 +7,6 @@ var workspace:Workspace=null
 var graphEdit:GraphEdit=null
 var nextNode:Array[nodeScene]=[null]
 
-#const defSlotColor:=Color8(159,159,159,255)
 
 #signal _newConnectionsAdded(to_port:int)
 
@@ -85,6 +84,7 @@ func _newConnectionsDisconnected(_from_port:int,_to_port:int)->void:
 	pass
 
 func _on_mouse_entered() -> void:
+	print(str(self.position_offset))
 	if workspace!=null:
 		workspace.pointerContext=self
 	pass # Replace with function body.

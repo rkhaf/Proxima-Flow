@@ -24,6 +24,7 @@ func _nodeCategoriesInit()->void:
 
 func _ready() -> void:
 	_nodeCategoriesInit()
+	#print("nodeCategories: "+str(nodeCategories))
 	#print(str(nodeCategories))
 
 #var dictColorSlot={

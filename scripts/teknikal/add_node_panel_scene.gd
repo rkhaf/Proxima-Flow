@@ -66,19 +66,58 @@ func _nodeClicked(btn:Button,categoryButton:Button)->void:
 	pass
 
 #func _nodeSpawn(nodeName:StringName,nodeRef:nodeScene=null)->nodeScene:
+func _pasteNode(copiedNodes:Array[nodeScene],mousePos:bool=true)->Array[nodeScene]:
+	var mouse = graph.get_local_mouse_position()
+	var newNodes:Array[nodeScene]=[]
+	#var mouse = graph_edit.get_local_mouse_position()
+	var anchor_pos = (mouse + graph.scroll_offset) / graph.zoom
+
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	
+	for node in copiedNodes:
+		if node!=null:
+			min_pos.x = min(min_pos.x, node.position_offset.x)
+			min_pos.y = min(min_pos.y, node.position_offset.y)
+			max_pos.x = max(max_pos.x, node.position_offset.x)
+			max_pos.y = max(max_pos.y, node.position_offset.y)
+
+	var old_anchor = (min_pos + max_pos) / 2.0
+	
+	var delta = anchor_pos - old_anchor
+	for node in copiedNodes:
+		if node !=null:
+			var newNode:=node.duplicate() as nodeScene
+			node.selected=false
+			newNode.selected=true
+			newNode.workspace=workspace
+			newNode.graphEdit=graph
+			graph.add_child(newNode)
+			newNodes.append(newNode)
+			
+			if mousePos:
+				newNode.position_offset=node.position_offset+delta
+			else:
+				newNode.position_offset=Vector2(node.position_offset.x+25,node.position_offset.y+25)
+	workspace._refresh()
+	return newNodes
+
 func _nodeSpawn(node:nodeScene,nodeRef:nodeScene=null)->nodeScene:
-	#print(str(RecognizedNodes.availableNodes.get(category).get(nodeName)))
-	#var slctdNode:=load(RecognizedNodes.availableNodes.get(RecognizedNodes.nodeCategories.get(nodeName)).get(nodeName)).instantiate() as nodeScene
-	#print("addNode,1: "+str(RecognizedNodes.nodeCategories.get(node.title)))
 	var slctdNode:nodeScene
-	if nodeRef!=null:
+
+	if nodeRef!=null:#
 		slctdNode=nodeRef.duplicate()
 		slctdNode.position_offset=Vector2(nodeRef.position_offset.x+15,nodeRef.position_offset.y+15)
-		#print("addNode,if: "+str(slctdNode))
+
 	else:
 		slctdNode=load(RecognizedNodes.availableNodes.get(RecognizedNodes.nodeCategories.get(node.title)).get(node.title)).instantiate()
-		slctdNode.position_offset=(graph.get_global_mouse_position()/graph.zoom)+(graph.scroll_offset/graph.zoom)
-		#print("addNode,else: "+str(slctdNode))
+		var mouse_pos = graph.get_local_mouse_position()
+		#var minPos:=Vector2(INF,INF)  
+		var graph_pos = (graph.get_local_mouse_position() + graph.scroll_offset) / graph.zoom
+
+		
+		slctdNode.position_offset=graph_pos
+
 	slctdNode.workspace=workspace
 	slctdNode.graphEdit=graph
 	graph.add_child(slctdNode)
